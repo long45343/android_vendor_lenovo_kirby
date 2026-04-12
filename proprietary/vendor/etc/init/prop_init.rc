@@ -1,0 +1,11 @@
+service prop_init /vendor/bin/prop_init
+    class core
+    user root
+    group system radio wifi audio bluetooth media
+    oneshot
+    disabled
+
+on boot
+    chown system system /mnt/vendor/persist/ccf
+    chmod 664 /mnt/vendor/persist/ccf
+    start prop_init
