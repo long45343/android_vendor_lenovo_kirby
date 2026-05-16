@@ -9,3 +9,4 @@ service vendor.keymint-qti /vendor/bin/hw/android.hardware.security.keymint-serv
     class early_hal
     user system
     group system drmrpc
+    stdio_to_kmsg

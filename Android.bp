@@ -3815,6 +3815,7 @@ cc_prebuilt_binary {
     owner: "lenovo",
     strip: { none: true, },
     srcs: ["proprietary/vendor/bin/hw/android.hardware.gatekeeper-service-qti"],
+    relative_install_path: "hw",
     shared_libs: ["liblog", "libcutils", "libutils", "libbinder_ndk", "libqtigatekeeper", "libc++", "libc", "libm", "libdl"],
     compile_multilib: "64",
     prefer: true,
@@ -3828,6 +3829,7 @@ cc_prebuilt_binary {
     owner: "lenovo",
     strip: { none: true, },
     srcs: ["proprietary/vendor/bin/hw/android.hardware.security.keymint-service-qti"],
+    relative_install_path: "hw",
     shared_libs: ["liblog", "libcutils", "libutils", "libbinder_ndk", "libbase", "libhardware",
         "libhidlbase", "libcrypto", "libqtikeymint",
         "android.hardware.keymaster@4.0",
@@ -3840,6 +3842,7 @@ cc_prebuilt_binary {
     prefer: true,
     soc_specific: true,
     init_rc: ["proprietary/vendor/etc/init/android.hardware.security.keymint-service-qti.rc"],
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml"],
 }
 
 // ---- QSEECom service -------------------------------------------------------
@@ -3848,15 +3851,70 @@ cc_prebuilt_binary {
     owner: "lenovo",
     strip: { none: true, },
     srcs: ["proprietary/vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service"],
-    shared_libs: ["liblog", "libcutils", "libutils", "libbinder", "libc++", "libc", "libm", "libdl"],
+    relative_install_path: "hw",
+    shared_libs: ["liblog", "libbase", "libutils", "libbinder_ndk", "libdmabufheap",
+        "libQSEEComAPI", "vendor.qti.hardware.qseecom-V1-ndk",
+        "vendor.qti.hardware.qseecom@1.0-impl",
+        "libc++", "libc", "libm", "libdl"],
     check_elf_files: false,
     compile_multilib: "64",
     prefer: true,
     soc_specific: true,
     init_rc: ["proprietary/vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc"],
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.qseecom@1.0-service.xml"],
 }
 
 // ---- KeyMint / QSEECom shared libs -----------------------------------------
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.qseecom-V1-ndk",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.qseecom-V1-ndk.so"],
+            shared_libs: ["libbinder_ndk", "android.hardware.common-V2-ndk",
+                "libc++", "libc", "libm", "libdl"],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.qseecom@1.0",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.qseecom@1.0.so"],
+            shared_libs: ["libhidlbase", "liblog", "libutils", "libcutils",
+                "libc++", "libc", "libm", "libdl"],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.qseecom@1.0-impl",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so"],
+            shared_libs: ["libbase", "libutils", "libcutils", "liblog", "libdmabufheap",
+                "vendor.qti.hardware.qseecom-V1-ndk", "libbinder_ndk", "libQSEEComAPI",
+                "libc++", "libc", "libm", "libdl"],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
 
 cc_prebuilt_library_shared {
     name: "libkeymasterprovision",

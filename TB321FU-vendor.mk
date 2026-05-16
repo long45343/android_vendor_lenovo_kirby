@@ -237,6 +237,9 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper-service-qti \
     android.hardware.security.keymint-service-qti \
     vendor.qti.hardware.qseecom@1.0-service \
+    vendor.qti.hardware.qseecom-V1-ndk \
+    vendor.qti.hardware.qseecom@1.0 \
+    vendor.qti.hardware.qseecom@1.0-impl \
     libQSEEComAPI \
     libkeymaster_messages \
     libkeymasterdeviceutils \
@@ -246,4 +249,3 @@ PRODUCT_PACKAGES += \
     libspcom
 
 PRODUCT_COPY_FILES += \
-
