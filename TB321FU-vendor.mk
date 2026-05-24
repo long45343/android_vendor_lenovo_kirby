@@ -274,7 +274,6 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper-service-qti \
     android.hardware.gatekeeper-service-spu-qti \
     libtb321fu_keymint_trace \
-    tb321fu_h52_watcher \
     android.hardware.security.keymint-V2-lnv \
     android.hardware.security.sharedsecret-V2-lnv \
     android.hardware.security.keymint-service-qti \

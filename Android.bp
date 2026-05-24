@@ -4662,16 +4662,6 @@ cc_prebuilt_binary {
     vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml"],
 }
 
-cc_binary {
-    name: "tb321fu_h52_watcher",
-    owner: "lenovo",
-    srcs: ["debug/tb321fu_h52_watcher.cpp"],
-    shared_libs: ["libc"],
-    compile_multilib: "64",
-    soc_specific: true,
-    init_rc: ["debug/tb321fu_h52_watcher.rc"],
-}
-
 // ---- SPU / SecureProcessor services ----------------------------------------
 cc_prebuilt_binary {
     name: "android.hardware.gatekeeper-service-spu-qti",
