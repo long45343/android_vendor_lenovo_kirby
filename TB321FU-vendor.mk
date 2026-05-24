@@ -47,10 +47,18 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/wifi/vendor_cmd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/vendor_cmd.xml \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/wlan/qca_cld/kiwi_v2/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/qca_cld/kiwi_v2/WCNSS_qcom_cfg.ini \
-    vendor/lenovo/TB321FU/proprietary/vendor/firmware/wlan/qca_cld/kiwi_v2/wlan_mac.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/qca_cld/kiwi_v2/wlan_mac.bin
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/wlan/qca_cld/kiwi_v2/wlan_mac.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/qca_cld/kiwi_v2/wlan_mac.bin \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen70900_aqe.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/gen70900_aqe.fw \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen70900_sqe.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/gen70900_sqe.fw \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen70900_zap.mbn:$(TARGET_COPY_OUT_VENDOR)/firmware/gen70900_zap.mbn \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen71100_gmu.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/gen71100_gmu.bin \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen71100_sqe.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/gen71100_sqe.fw \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen71100_zap.mbn:$(TARGET_COPY_OUT_VENDOR)/firmware/gen71100_zap.mbn \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gmu_gen70900.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/gmu_gen70900.bin
 
 PRODUCT_PACKAGES += \
     btaudio_offload_if \
+    eglSubDriverAndroid \
     libEGL_adreno \
     libGLESv1_CM_adreno \
     libGLESv2_adreno \
@@ -105,16 +113,23 @@ PRODUCT_PACKAGES += \
     libdisplayqos \
     libdisplayskuutils \
     libdrmfs \
+    libdrmtime \
+    libGPreqcancel \
+    libGPreqcancel_svc \
     libgralloc.qti \
     libgralloccore \
     libgrallocutils \
+    libgpt \
     libgsl \
     libidl \
     libkeymasterdeviceutils \
     libkeymasterutils \
+    libCB \
     libllvm-glnext \
+    libllvm-qgl \
     libminkdescriptor \
     libminksocket_vendor \
+    libops \
     libpalclient \
     libqcbor \
     libqdMetaData \
@@ -127,13 +142,18 @@ PRODUCT_PACKAGES += \
     libqmi_encdec \
     libqmiservices \
     libqrtr \
+    libqisl \
     libqspm-mem-utils-vendor \
     libqtikeymint \
+    librpmb \
     libsdedrm \
     libsdm-color \
     libsdm-disp-vndapis \
     libsnapdragoncolor-qdcm \
     libsoc_helper \
+    libspl \
+    libssd \
+    libtime_genoff \
     libtinyxml2_1 \
     libwfddisplayconfig_vendor \
     vendor.aac.hardware.richtap.vibrator-V1-ndk_platform \
@@ -167,36 +187,53 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator.service \
     init.kernel.post_boot-memory \
     qseecomd \
+    libtb321fu_qseecomd_trace \
     system_dlkm_modprobe \
+    vendor_modprobe \
     time_daemon
 
 # Display services (added Phase 2)
 PRODUCT_PACKAGES += \
+    tb321fu_android_graphics_mapper_qti_display_manifest \
+    tb321fu_vendor_qti_display_allocator_init_rc \
+    tb321fu_vendor_qti_display_allocator_manifest \
+    tb321fu_vendor_qti_display_composer_init_rc \
+    tb321fu_vendor_qti_display_composer_manifest \
+    tb321fu_vendor_qti_display_demura_init_rc \
+    tb321fu_vendor_qti_display_demura_manifest \
+    libtb321fu_composer3_v2_vendor_anchor \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.display.color-service \
     vendor.qti.hardware.display.demura-service \
+    libtb321fu_composer_crash_capture \
     libsdmcore \
     libqservice \
     libhistogram \
     libgpu_tonemapper \
     libsdmutils \
+    libmemutils \
     libfilefinder \
-    vendor.qti.hardware.display.mapper@3.0 \
-    vendor.qti.hardware.display.mapper@4.0 \
-    vendor.qti.hardware.display.mapperextensions@1.0 \
-    vendor.qti.hardware.display.mapperextensions@1.1 \
-    vendor.qti.hardware.display.mapperextensions@1.2 \
-    vendor.qti.hardware.display.mapperextensions@1.3 \
-    vendor.qti.hardware.display.config-V11-ndk \
-    vendor.qti.hardware.display.composer3-V1-ndk \
-    vendor.qti.hardware.display.demura-V1-ndk \
+    tb321fu_stock_libdrm \
+    tb321fu_stock_libdrmutils \
+    tb321fu_stock_libsdmdal \
+    tb321fu_stock_vendor_qti_display_mapper_2_0 \
+    tb321fu_stock_vendor_qti_display_mapper_3_0 \
+    tb321fu_stock_vendor_qti_display_mapper_4_0 \
+    tb321fu_stock_vendor_qti_display_mapperextensions_1_0 \
+    tb321fu_stock_vendor_qti_display_mapperextensions_1_1 \
+    tb321fu_stock_vendor_qti_display_mapperextensions_1_2 \
+    tb321fu_stock_vendor_qti_display_mapperextensions_1_3 \
+    tb321fu_stock_vendor_qti_display_config_v7_ndk \
+    tb321fu_stock_vendor_qti_display_config_v11_ndk \
+    tb321fu_stock_vendor_qti_display_composer3_v1_ndk \
+    tb321fu_stock_vendor_qti_display_demura_v1_ndk \
     vendor.qti.hardware.display.color-V1-ndk \
     vendor.qti.hardware.display.postproc-V1-ndk
 
 # Display service init rc files (COPY_FILES)
 PRODUCT_COPY_FILES += \
-    vendor/lenovo/TB321FU/proprietary/vendor/etc/init/vendor.qti.hardware.display.color-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.qti.hardware.display.color-service.rc \
+    vendor/lenovo/TB321FU/proprietary/vendor/etc/init/vendor.qti.hardware.display.color-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.qti.hardware.display.color-service.rc
 
 
 # PD mapper / Peripheral manager (Phase 2)
@@ -235,17 +272,46 @@ PRODUCT_COPY_FILES += \
 # KeyMint / Gatekeeper / QSEECom (Phase 2)
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper-service-qti \
+    android.hardware.gatekeeper-service-spu-qti \
+    libtb321fu_keymint_trace \
+    tb321fu_h52_watcher \
+    android.hardware.security.keymint-V2-lnv \
+    android.hardware.security.sharedsecret-V2-lnv \
     android.hardware.security.keymint-service-qti \
+    android.hardware.security.keymint-service-spu-qti \
     vendor.qti.hardware.qseecom@1.0-service \
     vendor.qti.hardware.qseecom-V1-ndk \
     vendor.qti.hardware.qseecom@1.0 \
     vendor.qti.hardware.qseecom@1.0-impl \
+    vendor.qti.hardware.secureprocessor \
+    vendor.qti.hardware.secureprocessor@1.0 \
+    vendor.qti.hardware.secureprocessor.common-V1-ndk \
+    vendor.qti.hardware.secureprocessor.common-helper \
+    vendor.qti.hardware.secureprocessor.common@1.0 \
+    vendor.qti.hardware.secureprocessor.common@1.0-helper \
+    vendor.qti.hardware.secureprocessor.config-V1-ndk \
+    vendor.qti.hardware.secureprocessor.config@1.0 \
+    vendor.qti.hardware.secureprocessor.device-V1-ndk \
+    vendor.qti.hardware.secureprocessor.device@1.0 \
+    vendor.qti.hardware.spu-service \
+    vendor.qti.hardware.spu-V2-ndk \
+    vendor.qti.spu@1.0 \
+    vendor.qti.spu@1.1 \
+    vendor.qti.spu@1.1-service \
+    vendor.qti.spu@2.0 \
+    vendor.qti.spu@2.0-service \
     libQSEEComAPI \
     libkeymaster_messages \
     libkeymasterdeviceutils \
     libkeymasterprovision \
     libkeymasterutils \
     libqtikeymaster4 \
+    libspuqtigatekeeper \
+    libspukeymint \
+    libspukeymintdeviceutils \
+    libspukeymintprovision \
+    libspukeymintutils \
+    libqti-utils \
     libspcom
 
 PRODUCT_COPY_FILES += \

@@ -51,6 +51,50 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "eglSubDriverAndroid",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/egl/eglSubDriverAndroid.so",
+            ],
+            shared_libs: [
+                "libEGL_adreno",
+                "libcutils",
+                "libhardware",
+                "libgsl",
+                "libnativewindow",
+                "tb321fu_stock_vendor_qti_display_mapper_2_0",
+                "tb321fu_stock_vendor_qti_display_mapper_3_0",
+                "android.hardware.graphics.mapper@3.0",
+                "android.hardware.graphics.mapper@2.0",
+                "tb321fu_stock_vendor_qti_display_mapper_4_0",
+                "android.hardware.graphics.mapper@4.0",
+                "libgralloc.qti",
+                "libgralloctypes",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_1",
+                "libhidlbase",
+                "libutils",
+                "libdl",
+                "libz",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "egl",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
     name: "libEGL_adreno",
     owner: "lenovo",
     strip: {
@@ -384,12 +428,12 @@ cc_prebuilt_library_shared {
                 "android.hardware.graphics.mapper@3.0",
                 "android.hardware.graphics.mapper@4.0",
                 "libdmabufheap",
-                "vendor.qti.hardware.display.mapper@3.0",
-                "vendor.qti.hardware.display.mapper@4.0",
-                "vendor.qti.hardware.display.mapperextensions@1.0",
-                "vendor.qti.hardware.display.mapperextensions@1.1",
-                "vendor.qti.hardware.display.mapperextensions@1.2",
-                "vendor.qti.hardware.display.mapperextensions@1.3",
+                "tb321fu_stock_vendor_qti_display_mapper_3_0",
+                "tb321fu_stock_vendor_qti_display_mapper_4_0",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_0",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_1",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_2",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_3",
                 "libc++",
                 "libc",
                 "libm",
@@ -785,10 +829,10 @@ cc_prebuilt_library_shared {
                 "libllvm-glnext",
                 "libhardware",
                 "libbase",
-                "vendor.qti.hardware.display.mapper@2.0",
-                "vendor.qti.hardware.display.mapper@3.0",
-                "vendor.qti.hardware.display.mapper@4.0",
-                "vendor.qti.hardware.display.mapperextensions@1.1",
+                "tb321fu_stock_vendor_qti_display_mapper_2_0",
+                "tb321fu_stock_vendor_qti_display_mapper_3_0",
+                "tb321fu_stock_vendor_qti_display_mapper_4_0",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_1",
                 "android.hardware.graphics.mapper@2.0",
                 "android.hardware.graphics.mapper@3.0",
                 "libhidlbase",
@@ -1612,6 +1656,33 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libmemutils",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libmemutils.so",
+            ],
+            shared_libs: [
+                "libion",
+                "libdisplaydebug",
+                "libvmmem",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libdisplayqos",
     owner: "lenovo",
     strip: {
@@ -1686,6 +1757,267 @@ cc_prebuilt_library_shared {
                 "libxml2",
                 "libc++",
                 "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdrmtime",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libdrmtime.so"],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "libdiag",
+                "liblog",
+                "libQSEEComAPI",
+                "libtime_genoff",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libGPreqcancel",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libGPreqcancel.so"],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "libdiag",
+                "liblog",
+                "libQSEEComAPI",
+                "libGPreqcancel_svc",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libGPreqcancel_svc",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libGPreqcancel_svc.so"],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libgpt",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libgpt.so"],
+            shared_libs: [
+                "libutils",
+                "libQSEEComAPI",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libops",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libops.so"],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "libQSEEComAPI",
+                "liblog",
+                "tb321fu_stock_libdrm",
+                "vendor.qti.hardware.display.config-V7-ndk",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqisl",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libqisl.so"],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libQSEEComAPI",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "librpmb",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/librpmb.so"],
+            shared_libs: [
+                "libutils",
+                "libQSEEComAPI",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libspl",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libspl.so"],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libQSEEComAPI",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libssd",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libssd.so"],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "libdiag",
+                "liblog",
+                "libQSEEComAPI",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libtime_genoff",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libtime_genoff.so"],
+            shared_libs: [
+                "libc",
+                "libcutils",
+                "liblog",
+                "libc++",
                 "libm",
                 "libdl",
             ],
@@ -1911,6 +2243,46 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libCB",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libCB.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libgsl",
+                "libutils",
+                "libnativewindow",
+                "libvndksupport",
+                "libgralloc.qti",
+                "libgralloctypes",
+                "tb321fu_stock_vendor_qti_display_mapper_4_0",
+                "android.hardware.graphics.mapper@4.0",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_0",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_1",
+                "libhidlbase",
+                "tb321fu_stock_vendor_qti_display_mapper_3_0",
+                "android.hardware.graphics.mapper@3.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
     name: "libllvm-glnext",
     owner: "lenovo",
     strip: {
@@ -1920,6 +2292,32 @@ cc_prebuilt_library_shared {
         android_arm64: {
             srcs: [
                 "proprietary/vendor/lib64/libllvm-glnext.so",
+            ],
+            shared_libs: [
+                "libgsl",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libllvm-qgl",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libllvm-qgl.so",
             ],
             shared_libs: [
                 "libgsl",
@@ -2366,6 +2764,158 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "android.hardware.security.keymint-V2-lnv",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/android.hardware.security.keymint-V2-lnv.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.security.secureclock-V1-lnv",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.security.keymint-V3-lnv",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/android.hardware.security.keymint-V3-lnv.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.security.secureclock-V1-lnv",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.security.rkp-V3-lnv",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/android.hardware.security.rkp-V3-lnv.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.security.secureclock-V1-lnv",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/android.hardware.security.secureclock-V1-lnv.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.security.sharedsecret-V1-lnv",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/android.hardware.security.sharedsecret-V1-lnv.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.security.sharedsecret-V2-lnv",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/android.hardware.security.sharedsecret-V2-lnv.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libqtikeymint",
     owner: "lenovo",
     strip: {
@@ -2388,10 +2938,10 @@ cc_prebuilt_library_shared {
                 "libkeymaster_messages",
                 "android.hardware.keymaster@4.0",
                 "android.hardware.keymaster@4.1",
-                "android.hardware.security.keymint-V3-ndk",
-                "android.hardware.security.rkp-V3-ndk",
-                "android.hardware.security.secureclock-V1-ndk",
-                "android.hardware.security.sharedsecret-V1-ndk",
+                "android.hardware.security.keymint-V3-lnv",
+                "android.hardware.security.rkp-V3-lnv",
+                "android.hardware.security.secureclock-V1-lnv",
+                "android.hardware.security.sharedsecret-V1-lnv",
                 "libbinder_ndk",
                 "libkeymasterutils",
                 "libc++",
@@ -2421,8 +2971,8 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libutils",
-                "libdrm",
-                "libdrmutils",
+                "tb321fu_stock_libdrm",
+                "tb321fu_stock_libdrmutils",
                 "libdisplaydebug",
                 "libc++",
                 "libc",
@@ -2434,6 +2984,40 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     prefer: true,
     soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libdrm",
+    owner: "lenovo",
+    overrides: ["libdrm"],
+    srcs: ["proprietary/vendor/lib64/libdrm.so"],
+    stem: "libdrm",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libdrmutils",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/libdrmutils.so"],
+    stem: "libdrmutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libsdmdal",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/libsdmdal.so"],
+    stem: "libsdmdal",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
 }
 
 cc_prebuilt_library_shared {
@@ -3058,6 +3642,7 @@ cc_prebuilt_binary {
     },
     prefer: true,
     relative_install_path: "hw",
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/vendor.lenovo.hardware.display-service.xml"],
     soc_specific: true,
 }
 
@@ -3218,6 +3803,7 @@ cc_prebuilt_binary {
     prefer: true,
     relative_install_path: "hw",
     soc_specific: true,
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.lights.service.xml"],
 }
 
 cc_prebuilt_binary {
@@ -3300,6 +3886,7 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/qseecomd",
             ],
             shared_libs: [
+                "libtb321fu_qseecomd_trace",
                 "libcutils",
                 "libutils",
                 "liblog",
@@ -3322,11 +3909,29 @@ cc_prebuilt_binary {
     soc_specific: true,
 }
 
+cc_library_shared {
+    name: "libtb321fu_qseecomd_trace",
+    owner: "lenovo",
+    srcs: ["debug/libtb321fu_qseecomd_trace.cpp"],
+    version_script: "debug/libtb321fu_qseecomd_trace.map.txt",
+    shared_libs: ["libdl", "liblog", "libc"],
+    compile_multilib: "64",
+    soc_specific: true,
+}
+
 sh_binary {
     name: "system_dlkm_modprobe",
     owner: "lenovo",
     src: "proprietary/vendor/bin/system_dlkm_modprobe.sh",
     filename: "system_dlkm_modprobe.sh",
+    soc_specific: true,
+}
+
+sh_binary {
+    name: "vendor_modprobe",
+    owner: "lenovo",
+    src: "proprietary/vendor/bin/vendor_modprobe.sh",
+    filename: "vendor_modprobe.sh",
     soc_specific: true,
 }
 
@@ -3381,12 +3986,12 @@ cc_prebuilt_binary {
                 "android.hardware.graphics.mapper@2.1",
                 "android.hardware.graphics.allocator-V1-ndk",
                 "libdmabufheap",
-                "vendor.qti.hardware.display.mapper@3.0",
-                "vendor.qti.hardware.display.mapper@4.0",
-                "vendor.qti.hardware.display.mapperextensions@1.0",
-                "vendor.qti.hardware.display.mapperextensions@1.1",
-                "vendor.qti.hardware.display.mapperextensions@1.2",
-                "vendor.qti.hardware.display.mapperextensions@1.3",
+                "tb321fu_stock_vendor_qti_display_mapper_3_0",
+                "tb321fu_stock_vendor_qti_display_mapper_4_0",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_0",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_1",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_2",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_3",
                 "libc++",
                 "libc",
                 "libm",
@@ -3403,6 +4008,33 @@ cc_prebuilt_binary {
     soc_specific: true,
 }
 
+prebuilt_etc {
+    name: "tb321fu_vendor_qti_display_allocator_init_rc",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/init/vendor.qti.hardware.display.allocator-service.rc",
+    filename: "tb321fu.vendor.qti.hardware.display.allocator-service.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "tb321fu_vendor_qti_display_allocator_manifest",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml",
+    filename: "tb321fu.vendor.qti.hardware.display.allocator-service.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "tb321fu_android_graphics_mapper_qti_display_manifest",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml",
+    filename: "tb321fu.android.hardware.graphics.mapper-impl-qti-display.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
 cc_prebuilt_binary {
     name: "vendor.qti.hardware.display.composer-service",
     owner: "lenovo",
@@ -3412,6 +4044,7 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/hw/vendor.qti.hardware.display.composer-service",
             ],
             shared_libs: [
+                "libtb321fu_composer_crash_capture",
                 "libbinder",
                 "libhardware",
                 "libhistogram",
@@ -3435,18 +4068,18 @@ cc_prebuilt_binary {
                 "libgralloc.qti",
                 "libgralloctypes",
                 "libdisplayconfig.qti",
-                "libdrm",
+                "tb321fu_stock_libdrm",
                 "libbinder_ndk",
                 "android.hardware.common-V2-ndk",
                 "libgrallocutils",
                 "libtinyxml2",
                 "libGLESv3",
-                "vendor.qti.hardware.display.mapper@4.0",
-                "vendor.qti.hardware.display.config-V11-ndk",
-                "vendor.qti.hardware.display.demura-V1-ndk",
-                "vendor.qti.hardware.display.mapperextensions@1.1",
-                "vendor.qti.hardware.display.mapperextensions@1.2",
-                "vendor.qti.hardware.display.mapperextensions@1.3",
+                "tb321fu_stock_vendor_qti_display_mapper_4_0",
+                "tb321fu_stock_vendor_qti_display_config_v11_ndk",
+                "tb321fu_stock_vendor_qti_display_demura_v1_ndk",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_1",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_2",
+                "tb321fu_stock_vendor_qti_display_mapperextensions_1_3",
                 "libc++",
                 "libc",
                 "libm",
@@ -3462,6 +4095,41 @@ cc_prebuilt_binary {
     prefer: true,
     soc_specific: true,
     check_elf_files: false,
+}
+
+cc_library_shared {
+    name: "libtb321fu_composer_crash_capture",
+    owner: "lenovo",
+    srcs: ["debug/libtb321fu_composer_crash_capture.cpp"],
+    shared_libs: ["libc"],
+    compile_multilib: "64",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_vendor_qti_display_composer_init_rc",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/init/vendor.qti.hardware.display.composer-service.rc",
+    filename: "tb321fu.vendor.qti.hardware.display.composer-service.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "tb321fu_vendor_qti_display_composer_manifest",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml",
+    filename: "tb321fu.vendor.qti.hardware.display.composer-service.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+cc_library_shared {
+    name: "libtb321fu_composer3_v2_vendor_anchor",
+    owner: "lenovo",
+    srcs: ["debug/tb321fu_composer3_v2_vendor_anchor.cpp"],
+    shared_libs: ["android.hardware.graphics.composer3-V2-ndk"],
+    vendor: true,
 }
 
 cc_prebuilt_binary {
@@ -3515,7 +4183,7 @@ cc_prebuilt_binary {
                 "libfilefinder",
                 "libdisplaydebug",
                 "libsdmutils",
-                "vendor.qti.hardware.display.demura-V1-ndk",
+                "tb321fu_stock_vendor_qti_display_demura_v1_ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -3532,6 +4200,24 @@ cc_prebuilt_binary {
     soc_specific: true,
 }
 
+prebuilt_etc {
+    name: "tb321fu_vendor_qti_display_demura_init_rc",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/init/vendor.qti.hardware.display.demura-service.rc",
+    filename: "tb321fu.vendor.qti.hardware.display.demura-service.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "tb321fu_vendor_qti_display_demura_manifest",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.demura-service.xml",
+    filename: "tb321fu.vendor.qti.hardware.display.demura-service.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
 cc_prebuilt_library_shared {
     name: "libsdmcore",
     owner: "lenovo",
@@ -3539,7 +4225,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: ["proprietary/vendor/lib64/libsdmcore.so"],
-            shared_libs: ["liblog", "libcutils", "libutils", "libhidlbase", "libdisplaydebug", "libsdmutils", "libdrm", "libdrmutils", "libsdedrm", "libsdmdal", "libc++", "libc", "libm", "libdl"],
+            shared_libs: ["liblog", "libcutils", "libutils", "libhidlbase", "libdisplaydebug", "libsdmutils", "tb321fu_stock_libdrm", "tb321fu_stock_libdrmutils", "libsdedrm", "tb321fu_stock_libsdmdal", "libc++", "libc", "libm", "libdl"],
         },
     },
     compile_multilib: "64",
@@ -3569,7 +4255,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: ["proprietary/vendor/lib64/libhistogram.so"],
-            shared_libs: ["liblog", "libcutils", "libutils", "libbase", "libdrm", "libbinder", "libhidlbase", "libc++", "libc", "libm", "libdl"],
+            shared_libs: ["liblog", "libcutils", "libutils", "libbase", "tb321fu_stock_libdrm", "libbinder", "libhidlbase", "libc++", "libc", "libm", "libdl"],
         },
     },
     compile_multilib: "64",
@@ -3590,6 +4276,127 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     prefer: true,
     soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_mapper_2_0",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so"],
+    stem: "vendor.qti.hardware.display.mapper@2.0",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_mapper_3_0",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so"],
+    stem: "vendor.qti.hardware.display.mapper@3.0",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_mapper_4_0",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.mapper@4.0.so"],
+    stem: "vendor.qti.hardware.display.mapper@4.0",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_mapperextensions_1_0",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so"],
+    stem: "vendor.qti.hardware.display.mapperextensions@1.0",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_mapperextensions_1_1",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so"],
+    stem: "vendor.qti.hardware.display.mapperextensions@1.1",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_mapperextensions_1_2",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.2.so"],
+    stem: "vendor.qti.hardware.display.mapperextensions@1.2",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_mapperextensions_1_3",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.3.so"],
+    stem: "vendor.qti.hardware.display.mapperextensions@1.3",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_config_v11_ndk",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.config-V11-ndk.so"],
+    stem: "vendor.qti.hardware.display.config-V11-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_config_v7_ndk",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.config-V7-ndk.so"],
+    stem: "vendor.qti.hardware.display.config-V7-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_composer3_v1_ndk",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so"],
+    stem: "vendor.qti.hardware.display.composer3-V1-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_demura_v1_ndk",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.demura-V1-ndk.so"],
+    stem: "vendor.qti.hardware.display.demura-V1-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
 }
 
 cc_prebuilt_library_shared {
@@ -3614,7 +4421,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: ["proprietary/vendor/lib64/libfilefinder.so"],
-            shared_libs: ["liblog", "libcutils", "libutils", "libbinder", "libbinder_ndk", "libdisplaydebug", "vendor.qti.hardware.display.demura-V1-ndk", "libc++", "libc", "libm", "libdl"],
+            shared_libs: ["liblog", "libcutils", "libutils", "libbinder", "libbinder_ndk", "libdisplaydebug", "tb321fu_stock_vendor_qti_display_demura_v1_ndk", "libc++", "libc", "libm", "libdl"],
         },
     },
     compile_multilib: "64",
@@ -3772,6 +4579,7 @@ cc_prebuilt_binary {
     srcs: ["proprietary/vendor/bin/hw/android.hardware.audio.service_64"],
     shared_libs: ["liblog", "libcutils", "libutils", "libbinder", "libbinder_ndk", "libhwbinder", "libhidlbase", "libhardware", "libc++", "libc", "libm", "libdl"],
     compile_multilib: "64",
+    relative_install_path: "hw",
     prefer: true,
     soc_specific: true,
     init_rc: ["proprietary/vendor/etc/init/android.hardware.audio.service_64.rc"],
@@ -3824,25 +4632,137 @@ cc_prebuilt_binary {
 }
 
 // ---- KeyMint service -------------------------------------------------------
+cc_library_shared {
+    name: "libtb321fu_keymint_trace",
+    owner: "lenovo",
+    srcs: ["debug/libtb321fu_keymint_trace.cpp"],
+    shared_libs: ["libdl", "liblog", "libc"],
+    compile_multilib: "64",
+    soc_specific: true,
+}
+
 cc_prebuilt_binary {
     name: "android.hardware.security.keymint-service-qti",
     owner: "lenovo",
     strip: { none: true, },
-    srcs: ["proprietary/vendor/bin/hw/android.hardware.security.keymint-service-qti"],
+    srcs: ["proprietary/vendor/bin/hw/android.hardware.security.keymint-service-qti.pre_kmtrace_needed"],
     relative_install_path: "hw",
     shared_libs: ["liblog", "libcutils", "libutils", "libbinder_ndk", "libbase", "libhardware",
         "libhidlbase", "libcrypto", "libqtikeymint",
         "android.hardware.keymaster@4.0",
-        "android.hardware.security.keymint-V3-ndk",
-        "android.hardware.security.rkp-V3-ndk",
-        "android.hardware.security.secureclock-V1-ndk",
-        "android.hardware.security.sharedsecret-V1-ndk",
+        "android.hardware.security.keymint-V3-lnv",
+        "android.hardware.security.rkp-V3-lnv",
+        "android.hardware.security.secureclock-V1-lnv",
+        "android.hardware.security.sharedsecret-V1-lnv",
         "libc++", "libc", "libm", "libdl"],
     compile_multilib: "64",
     prefer: true,
     soc_specific: true,
     init_rc: ["proprietary/vendor/etc/init/android.hardware.security.keymint-service-qti.rc"],
     vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml"],
+}
+
+cc_binary {
+    name: "tb321fu_h52_watcher",
+    owner: "lenovo",
+    srcs: ["debug/tb321fu_h52_watcher.cpp"],
+    shared_libs: ["libc"],
+    compile_multilib: "64",
+    soc_specific: true,
+    init_rc: ["debug/tb321fu_h52_watcher.rc"],
+}
+
+// ---- SPU / SecureProcessor services ----------------------------------------
+cc_prebuilt_binary {
+    name: "android.hardware.gatekeeper-service-spu-qti",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/hw/android.hardware.gatekeeper-service-spu-qti"],
+    relative_install_path: "hw",
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    init_rc: ["proprietary/vendor/etc/init/android.hardware.gatekeeper-service-spu-qti.rc"],
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.security.keymint-service-spu-qti",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/hw/android.hardware.security.keymint-service-spu-qti"],
+    relative_install_path: "hw",
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    init_rc: ["proprietary/vendor/etc/init/android.hardware.security.keymint-service-spu-qti.rc"],
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.secureprocessor",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/hw/vendor.qti.hardware.secureprocessor"],
+    relative_install_path: "hw",
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    init_rc: ["proprietary/vendor/etc/init/vendor.qti.hardware.secureprocessor.rc"],
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.secureprocessor.xml"],
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.secureprocessor@1.0",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/hw/vendor.qti.hardware.secureprocessor@1.0"],
+    relative_install_path: "hw",
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    init_rc: ["proprietary/vendor/etc/init/vendor.qti.hardware.secureprocessor@1.0.rc"],
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.spu-service",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/hw/vendor.qti.hardware.spu-service"],
+    relative_install_path: "hw",
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    init_rc: ["proprietary/vendor/etc/init/init.vendor.qti.hardware.spu.service.rc"],
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.spu@1.1-service",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/hw/vendor.qti.spu@1.1-service"],
+    relative_install_path: "hw",
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    init_rc: ["proprietary/vendor/etc/init/init.vendor.qti.spu@1.1-service.rc"],
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.spu@2.0-service",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/hw/vendor.qti.spu@2.0-service"],
+    relative_install_path: "hw",
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    init_rc: ["proprietary/vendor/etc/init/init.spuservice.rc"],
 }
 
 // ---- QSEECom service -------------------------------------------------------
@@ -3913,6 +4833,206 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     prefer: true,
     relative_install_path: "hw",
+    soc_specific: true,
+}
+
+// ---- SPU / SecureProcessor shared libs -------------------------------------
+cc_prebuilt_library_shared {
+    name: "libspuqtigatekeeper",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/hw/libspuqtigatekeeper.so"] } },
+    relative_install_path: "hw",
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libspukeymint",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libspukeymint.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libspukeymintdeviceutils",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libspukeymintdeviceutils.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libspukeymintprovision",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libspukeymintprovision.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libspukeymintutils",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libspukeymintutils.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqti-utils",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libqti-utils.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.secureprocessor.common-V1-ndk",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.secureprocessor.common-V1-ndk.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.secureprocessor.common-helper",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.secureprocessor.common-helper.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.secureprocessor.common@1.0",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.secureprocessor.common@1.0.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.secureprocessor.common@1.0-helper",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.secureprocessor.common@1.0-helper.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.secureprocessor.config-V1-ndk",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.secureprocessor.config-V1-ndk.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.secureprocessor.config@1.0",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.secureprocessor.config@1.0.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.secureprocessor.device-V1-ndk",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.secureprocessor.device-V1-ndk.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.secureprocessor.device@1.0",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.secureprocessor.device@1.0.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.spu-V2-ndk",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.spu-V2-ndk.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.spu@1.0",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.spu@1.0.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.spu@1.1",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.spu@1.1.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.spu@2.0",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/vendor.qti.spu@2.0.so"] } },
+    check_elf_files: false,
+    compile_multilib: "64",
+    prefer: true,
     soc_specific: true,
 }
 

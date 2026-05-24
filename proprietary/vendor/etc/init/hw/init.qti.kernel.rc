@@ -59,8 +59,45 @@ on init
     start vendor-early_eth
     start memory-early-boot
 
+on property:init.svc.adbd=running
+    setprop vendor.gatekeeper.is_security_level_spu 0
+
 on post-fs
     wait_for_prop vendor.all.modules.ready 1
+
+    wait /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix}
+    mount vfat /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /vendor/firmware_mnt ro shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0
+
+    mkdir /mnt/vendor/qmcs 0770 system system
+    wait /dev/block/bootdevice/by-name/qmcs
+    mount vfat /dev/block/bootdevice/by-name/qmcs /mnt/vendor/qmcs noatime nosuid nodev context=u:object_r:vendor_qmcs_file:s0
+
+    mkdir /mnt/vendor/spunvm 0770 system system
+    wait /dev/block/bootdevice/by-name/spunvm
+    mount vfat /dev/block/bootdevice/by-name/spunvm /mnt/vendor/spunvm noatime nosuid nodev context=u:object_r:vendor_spunvm_file:s0
+
+    mkdir /mnt/vendor/persist 0771 root system
+    wait /dev/block/bootdevice/by-name/persist
+    mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist noatime nosuid nodev barrier=1
+    mkdir /mnt/vendor/persist/kmlog 0770 system drmrpc
+    restorecon_recursive /mnt/vendor/persist/kmlog
+    chown system drmrpc /mnt/vendor/persist/kmlog
+    chmod 0770 /mnt/vendor/persist/kmlog
+    write /dev/tb321fu_kmtrace.log ""
+    restorecon /dev/tb321fu_kmtrace.log
+    chown system shell /dev/tb321fu_kmtrace.log
+    chmod 0664 /dev/tb321fu_kmtrace.log
+    write /dev/tb321fu_qseecomd_trace.log ""
+    restorecon /dev/tb321fu_qseecomd_trace.log
+    chown root shell /dev/tb321fu_qseecomd_trace.log
+    chmod 0664 /dev/tb321fu_qseecomd_trace.log
+
+    start vendor.qseecomd
+    start secureprocessor-1-0
+    start spu_service
+    start spuservice
+    exec -- /system/bin/sleep 3
+    start vendor.keymint-qti
 
     # Create cgroup mount point for memory
     mkdir /sys/fs/cgroup/memory/bg 0750 root system

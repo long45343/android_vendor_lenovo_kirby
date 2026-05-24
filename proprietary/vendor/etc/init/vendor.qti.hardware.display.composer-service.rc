@@ -1,8 +1,20 @@
+on post-fs
+    mkdir /metadata/tb321fu_composer_signal 0771 system graphics
+    write /metadata/tb321fu_composer_signal/composer_signal.txt ""
+    chown system graphics /metadata/tb321fu_composer_signal/composer_signal.txt
+    chmod 0664 /metadata/tb321fu_composer_signal/composer_signal.txt
+    restorecon_recursive /metadata/tb321fu_composer_signal
+
 service vendor.qti.hardware.display.composer /vendor/bin/hw/vendor.qti.hardware.display.composer-service
     class hal animation
+    interface aidl android.hardware.graphics.composer3.IComposer/default
+    interface aidl vendor.qti.hardware.display.color.IDisplayColor/default
+    interface aidl vendor.qti.hardware.display.postproc.IDisplayPostproc/default
+    interface aidl vendor.qti.hardware.display.config.IDisplayConfig/default
     user system
     group graphics drmrpc
     capabilities SYS_NICE
+    setenv LD_PRELOAD /vendor/lib64/libtb321fu_composer_crash_capture.so
     onrestart restart surfaceflinger
     socket pps stream 0660 system system
     writepid /dev/cpuset/display/tasks
