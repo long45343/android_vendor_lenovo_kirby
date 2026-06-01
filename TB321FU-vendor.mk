@@ -158,7 +158,7 @@ PRODUCT_PACKAGES += \
     libwfddisplayconfig_vendor \
     vendor.aac.hardware.richtap.vibrator-V1-ndk_platform \
     vendor.lenovo.hardware.battery-V4-ndk \
-    vendor.lenovo.hardware.display-V3-ndk \
+    vendor.lenovo.hardware.display-V2-ndk \
     vendor.lenovo.hardware.misc-V1-ndk \
     vendor.lenovo.hardware.performance-V1-ndk \
     vendor.lenovo.hardware.touchscreen-V4-ndk \

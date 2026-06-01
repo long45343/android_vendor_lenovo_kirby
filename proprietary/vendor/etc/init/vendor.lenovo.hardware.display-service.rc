@@ -12,5 +12,9 @@ on post-fs-data
     chmod 0660 /sys/class/backlight/panel0-backlight/cabc_mode
 service display_aidl_service /vendor/bin/hw/vendor.lenovo.hardware.display-service
     class hal
+    interface aidl vendor.lenovo.hardware.display.IDisplay/default
     user system
     group system
+
+on property:sys.tb321fu.classpath_replay_done=true && property:init.svc.servicemanager=running
+    start display_aidl_service
