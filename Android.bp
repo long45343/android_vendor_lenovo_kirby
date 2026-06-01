@@ -4101,7 +4101,12 @@ cc_library_shared {
     name: "libtb321fu_composer_crash_capture",
     owner: "lenovo",
     srcs: ["debug/libtb321fu_composer_crash_capture.cpp"],
-    shared_libs: ["libc"],
+    header_libs: ["libdrm_headers"],
+    shared_libs: [
+        "libc",
+        "libdl",
+        "liblog",
+    ],
     compile_multilib: "64",
     soc_specific: true,
 }

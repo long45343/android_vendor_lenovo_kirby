@@ -1,26 +1,48 @@
 #include <errno.h>
+#include <android/log.h>
+#include <dlfcn.h>
 #include <fcntl.h>
 #include <signal.h>
+#include <stdio.h>
 #include <stdint.h>
 #include <string.h>
 #include <sys/syscall.h>
+#include <sys/system_properties.h>
 #include <sys/types.h>
 #include <ucontext.h>
 #include <unistd.h>
+#include <xf86drmMode.h>
 
 namespace {
 
 static constexpr const char* kTracePath = "/metadata/tb321fu_composer_signal/composer_signal.txt";
 static constexpr const char* kPrefix = "TB321FU_HWC_SIGNAL";
+static constexpr const char* kDrmPrefix = "TB321FU_DRM";
+static constexpr const char* kSdmPrefix = "TB321FU_SDM";
+static constexpr int kMaxAtomicCommitLogs = 80;
+static constexpr int kMaxAtomicAddPropertyLogs = 240;
+static constexpr int kTrackedAtomicReqs = 64;
+static constexpr int kMaxSdmTraceLogs = 512;
 
 int g_trace_fd = -1;
 int g_kmsg_fd = -1;
 int g_maps_fd = -1;
 volatile sig_atomic_t g_handling_signal = 0;
+volatile int g_drm_commit_seen = 0;
+volatile int g_drm_add_property_seen = 0;
+volatile int g_atomic_req_lock = 0;
+volatile int g_sdm_trace_seen = 0;
 struct sigaction g_old_segv = {};
 struct sigaction g_old_bus = {};
 struct sigaction g_old_ill = {};
 struct sigaction g_old_abrt = {};
+
+struct AtomicReqTrace {
+    const void* req;
+    int property_count;
+};
+
+AtomicReqTrace g_atomic_reqs[kTrackedAtomicReqs] = {};
 
 void append_char(char* buf, size_t size, size_t* pos, char c) {
     if (*pos + 1 < size) {
@@ -98,6 +120,258 @@ void write_line(const char* line, size_t len) {
     if (g_kmsg_fd >= 0) {
         syscall(SYS_write, g_kmsg_fd, line, len);
     }
+}
+
+int property_enabled_state(const char* name) {
+    char value[PROP_VALUE_MAX] = {};
+    if (__system_property_get(name, value) <= 0) {
+        return -1;
+    }
+    return (value[0] == '1' || value[0] == 'y' || value[0] == 'Y' ||
+            value[0] == 't' || value[0] == 'T') ? 1 : 0;
+}
+
+bool drm_trace_enabled() {
+    int debug_state = property_enabled_state("debug.tb321fu.drm_trace");
+    if (debug_state >= 0) {
+        return debug_state == 1;
+    }
+
+    int persist_state = property_enabled_state("persist.vendor.tb321fu.drm_trace");
+    if (persist_state >= 0) {
+        return persist_state == 1;
+    }
+
+    return false;
+}
+
+void emit_drm_trace(const char* fmt, ...) {
+    char line[512];
+    int prefix_len = snprintf(line, sizeof(line), "%s ", kDrmPrefix);
+    if (prefix_len < 0 || prefix_len >= static_cast<int>(sizeof(line))) {
+        return;
+    }
+
+    va_list ap;
+    va_start(ap, fmt);
+    int msg_len = vsnprintf(line + prefix_len, sizeof(line) - prefix_len, fmt, ap);
+    va_end(ap);
+    if (msg_len < 0) {
+        return;
+    }
+
+    size_t len = strnlen(line, sizeof(line) - 1);
+    if (len + 1 < sizeof(line)) {
+        line[len++] = '\n';
+        line[len] = '\0';
+    }
+    write_line(line, len);
+
+    if (len > 0 && line[len - 1] == '\n') {
+        line[len - 1] = '\0';
+    }
+    __android_log_write(ANDROID_LOG_INFO, kDrmPrefix, line);
+}
+
+void emit_sdm_trace(const char* fmt, ...) {
+    char line[512];
+    int prefix_len = snprintf(line, sizeof(line), "%s ", kSdmPrefix);
+    if (prefix_len < 0 || prefix_len >= static_cast<int>(sizeof(line))) {
+        return;
+    }
+
+    va_list ap;
+    va_start(ap, fmt);
+    int msg_len = vsnprintf(line + prefix_len, sizeof(line) - prefix_len, fmt, ap);
+    va_end(ap);
+    if (msg_len < 0) {
+        return;
+    }
+
+    size_t len = strnlen(line, sizeof(line) - 1);
+    if (len + 1 < sizeof(line)) {
+        line[len++] = '\n';
+        line[len] = '\0';
+    }
+    write_line(line, len);
+
+    if (len > 0 && line[len - 1] == '\n') {
+        line[len - 1] = '\0';
+    }
+    __android_log_write(ANDROID_LOG_INFO, kSdmPrefix, line);
+}
+
+bool next_sdm_trace(int* seq_out) {
+    int seq = __sync_add_and_fetch(&g_sdm_trace_seen, 1);
+    if (seq_out != nullptr) {
+        *seq_out = seq;
+    }
+    return drm_trace_enabled() && seq <= kMaxSdmTraceLogs;
+}
+
+using SdmLayerStackFn = int (*)(void*, void*);
+using SdmBoolFn = bool (*)(void*);
+using SdmBoolLayerStackFn = bool (*)(void*, void*);
+
+int call_sdm_layer_stack(const char* name, SdmLayerStackFn real_fn, void* self, void* layer_stack) {
+    int seq = 0;
+    bool should_log = next_sdm_trace(&seq);
+    if (should_log) {
+        emit_sdm_trace("%s_entry seq=%d self=%p stack=%p", name, seq, self, layer_stack);
+    }
+    if (real_fn == nullptr) {
+        errno = ENOSYS;
+        if (should_log) {
+            emit_sdm_trace("%s_missing seq=%d errno=%d", name, seq, errno);
+        }
+        return 1;
+    }
+
+    int ret = real_fn(self, layer_stack);
+    int saved_errno = errno;
+    if (should_log) {
+        emit_sdm_trace("%s_result seq=%d ret=%d errno=%d self=%p stack=%p",
+                       name, seq, ret, saved_errno, self, layer_stack);
+    }
+    errno = saved_errno;
+    return ret;
+}
+
+bool call_sdm_bool(const char* name, SdmBoolFn real_fn, void* self) {
+    int seq = 0;
+    bool should_log = next_sdm_trace(&seq);
+    if (should_log) {
+        emit_sdm_trace("%s_entry seq=%d self=%p", name, seq, self);
+    }
+    if (real_fn == nullptr) {
+        errno = ENOSYS;
+        if (should_log) {
+            emit_sdm_trace("%s_missing seq=%d errno=%d", name, seq, errno);
+        }
+        return false;
+    }
+
+    bool ret = real_fn(self);
+    int saved_errno = errno;
+    if (should_log) {
+        emit_sdm_trace("%s_result seq=%d ret=%d errno=%d self=%p",
+                       name, seq, ret ? 1 : 0, saved_errno, self);
+    }
+    errno = saved_errno;
+    return ret;
+}
+
+bool call_sdm_bool_layer_stack(const char* name, SdmBoolLayerStackFn real_fn,
+                               void* self, void* layer_stack) {
+    int seq = 0;
+    bool should_log = next_sdm_trace(&seq);
+    if (should_log) {
+        emit_sdm_trace("%s_entry seq=%d self=%p stack=%p", name, seq, self, layer_stack);
+    }
+    if (real_fn == nullptr) {
+        errno = ENOSYS;
+        if (should_log) {
+            emit_sdm_trace("%s_missing seq=%d errno=%d", name, seq, errno);
+        }
+        return false;
+    }
+
+    bool ret = real_fn(self, layer_stack);
+    int saved_errno = errno;
+    if (should_log) {
+        emit_sdm_trace("%s_result seq=%d ret=%d errno=%d self=%p stack=%p",
+                       name, seq, ret ? 1 : 0, saved_errno, self, layer_stack);
+    }
+    errno = saved_errno;
+    return ret;
+}
+
+void atomic_req_lock() {
+    while (__sync_lock_test_and_set(&g_atomic_req_lock, 1) != 0) {
+    }
+}
+
+void atomic_req_unlock() {
+    __sync_lock_release(&g_atomic_req_lock);
+}
+
+void track_atomic_alloc(const void* req) {
+    if (req == nullptr) return;
+    atomic_req_lock();
+    for (int i = 0; i < kTrackedAtomicReqs; ++i) {
+        if (g_atomic_reqs[i].req == req) {
+            g_atomic_reqs[i].property_count = 0;
+            atomic_req_unlock();
+            return;
+        }
+    }
+    for (int i = 0; i < kTrackedAtomicReqs; ++i) {
+        if (g_atomic_reqs[i].req == nullptr) {
+            g_atomic_reqs[i].req = req;
+            g_atomic_reqs[i].property_count = 0;
+            atomic_req_unlock();
+            return;
+        }
+    }
+    atomic_req_unlock();
+}
+
+int track_atomic_add_property(const void* req) {
+    if (req == nullptr) return -1;
+    int count = -1;
+    atomic_req_lock();
+    int empty = -1;
+    for (int i = 0; i < kTrackedAtomicReqs; ++i) {
+        if (g_atomic_reqs[i].req == req) {
+            count = ++g_atomic_reqs[i].property_count;
+            atomic_req_unlock();
+            return count;
+        }
+        if (empty < 0 && g_atomic_reqs[i].req == nullptr) {
+            empty = i;
+        }
+    }
+    if (empty >= 0) {
+        g_atomic_reqs[empty].req = req;
+        g_atomic_reqs[empty].property_count = 1;
+        count = 1;
+    }
+    atomic_req_unlock();
+    return count;
+}
+
+int get_atomic_property_count(const void* req) {
+    if (req == nullptr) return -1;
+    int count = -1;
+    atomic_req_lock();
+    for (int i = 0; i < kTrackedAtomicReqs; ++i) {
+        if (g_atomic_reqs[i].req == req) {
+            count = g_atomic_reqs[i].property_count;
+            break;
+        }
+    }
+    atomic_req_unlock();
+    return count;
+}
+
+int clear_atomic_req(const void* req) {
+    if (req == nullptr) return -1;
+    int count = -1;
+    atomic_req_lock();
+    for (int i = 0; i < kTrackedAtomicReqs; ++i) {
+        if (g_atomic_reqs[i].req == req) {
+            count = g_atomic_reqs[i].property_count;
+            g_atomic_reqs[i].req = nullptr;
+            g_atomic_reqs[i].property_count = 0;
+            break;
+        }
+    }
+    atomic_req_unlock();
+    return count;
+}
+
+const char* flag_state(uint32_t flags, uint32_t flag) {
+    return (flags & flag) != 0 ? "1" : "0";
 }
 
 void emit_status_line(const char* status) {
@@ -220,6 +494,190 @@ void install_handler(int sig, struct sigaction* old_action) {
 
 }  // namespace
 
+extern "C" int _ZN3sdm11DisplayBase15CommitOrPrepareEPNS_10LayerStackE(void* self,
+                                                                         void* layer_stack) {
+    static SdmLayerStackFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<SdmLayerStackFn>(
+                dlsym(RTLD_NEXT, "_ZN3sdm11DisplayBase15CommitOrPrepareEPNS_10LayerStackE"));
+    }
+    return call_sdm_layer_stack("commit_or_prepare", real_fn, self, layer_stack);
+}
+
+extern "C" int _ZN3sdm11DisplayBase7PrepareEPNS_10LayerStackE(void* self, void* layer_stack) {
+    static SdmLayerStackFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<SdmLayerStackFn>(
+                dlsym(RTLD_NEXT, "_ZN3sdm11DisplayBase7PrepareEPNS_10LayerStackE"));
+    }
+    return call_sdm_layer_stack("prepare", real_fn, self, layer_stack);
+}
+
+extern "C" int _ZN3sdm11DisplayBase6CommitEPNS_10LayerStackE(void* self, void* layer_stack) {
+    static SdmLayerStackFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<SdmLayerStackFn>(
+                dlsym(RTLD_NEXT, "_ZN3sdm11DisplayBase6CommitEPNS_10LayerStackE"));
+    }
+    return call_sdm_layer_stack("commit", real_fn, self, layer_stack);
+}
+
+extern "C" int _ZN3sdm11DisplayBase11SetUpCommitEPNS_10LayerStackE(void* self,
+                                                                    void* layer_stack) {
+    static SdmLayerStackFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<SdmLayerStackFn>(
+                dlsym(RTLD_NEXT, "_ZN3sdm11DisplayBase11SetUpCommitEPNS_10LayerStackE"));
+    }
+    return call_sdm_layer_stack("setup_commit", real_fn, self, layer_stack);
+}
+
+extern "C" bool _ZN3sdm11DisplayBase16IsValidateNeededEv(void* self) {
+    static SdmBoolFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<SdmBoolFn>(
+                dlsym(RTLD_NEXT, "_ZN3sdm11DisplayBase16IsValidateNeededEv"));
+    }
+    return call_sdm_bool("is_validate_needed", real_fn, self);
+}
+
+extern "C" bool _ZN3sdm14DisplayBuiltIn21CanSkipDisplayPrepareEPNS_10LayerStackE(
+        void* self, void* layer_stack) {
+    static SdmBoolLayerStackFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<SdmBoolLayerStackFn>(
+                dlsym(RTLD_NEXT,
+                      "_ZN3sdm14DisplayBuiltIn21CanSkipDisplayPrepareEPNS_10LayerStackE"));
+    }
+    return call_sdm_bool_layer_stack("can_skip_display_prepare", real_fn, self, layer_stack);
+}
+
+extern "C" drmModeAtomicReqPtr drmModeAtomicAlloc(void) {
+    using RealFn = drmModeAtomicReqPtr (*)(void);
+    static RealFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<RealFn>(dlsym(RTLD_NEXT, "drmModeAtomicAlloc"));
+    }
+    if (real_fn == nullptr) {
+        errno = ENOSYS;
+        return nullptr;
+    }
+
+    drmModeAtomicReqPtr req = real_fn();
+    track_atomic_alloc(req);
+    if (drm_trace_enabled()) {
+        emit_drm_trace("atomic_alloc req=%p", reinterpret_cast<void*>(req));
+    }
+    return req;
+}
+
+extern "C" int drmModeAtomicAddProperty(drmModeAtomicReqPtr req, uint32_t object_id,
+                                         uint32_t property_id, uint64_t value) {
+    using RealFn = int (*)(drmModeAtomicReqPtr, uint32_t, uint32_t, uint64_t);
+    static RealFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<RealFn>(dlsym(RTLD_NEXT, "drmModeAtomicAddProperty"));
+    }
+    if (real_fn == nullptr) {
+        errno = ENOSYS;
+        return -1;
+    }
+
+    int property_count = track_atomic_add_property(req);
+    int ret = real_fn(req, object_id, property_id, value);
+    int saved_errno = errno;
+    int seq = __sync_add_and_fetch(&g_drm_add_property_seen, 1);
+    if (drm_trace_enabled() && seq <= kMaxAtomicAddPropertyLogs) {
+        emit_drm_trace("atomic_add seq=%d req=%p count=%d obj=%u prop=%u value=%llu ret=%d errno=%d",
+                       seq, reinterpret_cast<void*>(req), property_count, object_id, property_id,
+                       static_cast<unsigned long long>(value), ret, saved_errno);
+    }
+    errno = saved_errno;
+    return ret;
+}
+
+extern "C" int drmModeAtomicCommit(int fd, const drmModeAtomicReqPtr req,
+                                    uint32_t flags, void* user_data) {
+    using RealFn = int (*)(int, const drmModeAtomicReqPtr, uint32_t, void*);
+    static RealFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<RealFn>(dlsym(RTLD_NEXT, "drmModeAtomicCommit"));
+    }
+    if (real_fn == nullptr) {
+        errno = ENOSYS;
+        return -1;
+    }
+
+    int seq = __sync_add_and_fetch(&g_drm_commit_seen, 1);
+    bool should_log = drm_trace_enabled() && seq <= kMaxAtomicCommitLogs;
+    int property_count = get_atomic_property_count(req);
+    if (should_log) {
+        emit_drm_trace("atomic_commit_entry seq=%d fd=%d req=%p props=%d flags=0x%x "
+                       "allow_modeset=%s test_only=%s nonblock=%s page_flip_event=%s user=%p",
+                       seq, fd, reinterpret_cast<void*>(const_cast<drmModeAtomicReqPtr>(req)),
+                       property_count, flags, flag_state(flags, DRM_MODE_ATOMIC_ALLOW_MODESET),
+                       flag_state(flags, DRM_MODE_ATOMIC_TEST_ONLY),
+                       flag_state(flags, DRM_MODE_ATOMIC_NONBLOCK),
+                       flag_state(flags, DRM_MODE_PAGE_FLIP_EVENT), user_data);
+    }
+
+    int ret = real_fn(fd, req, flags, user_data);
+    int saved_errno = errno;
+    if (should_log) {
+        emit_drm_trace("atomic_commit_result seq=%d ret=%d errno=%d req=%p props=%d",
+                       seq, ret, saved_errno,
+                       reinterpret_cast<void*>(const_cast<drmModeAtomicReqPtr>(req)),
+                       property_count);
+    }
+    errno = saved_errno;
+    return ret;
+}
+
+extern "C" void drmModeAtomicFree(drmModeAtomicReqPtr req) {
+    using RealFn = void (*)(drmModeAtomicReqPtr);
+    static RealFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<RealFn>(dlsym(RTLD_NEXT, "drmModeAtomicFree"));
+    }
+
+    int property_count = clear_atomic_req(req);
+    if (drm_trace_enabled()) {
+        emit_drm_trace("atomic_free req=%p props=%d", reinterpret_cast<void*>(req), property_count);
+    }
+    if (real_fn != nullptr) {
+        real_fn(req);
+    }
+}
+
+extern "C" int drmModeSetCrtc(int fd, uint32_t crtc_id, uint32_t buffer_id,
+                               uint32_t x, uint32_t y, uint32_t* connectors, int count,
+                               drmModeModeInfoPtr mode) {
+    using RealFn = int (*)(int, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t*, int,
+                           drmModeModeInfoPtr);
+    static RealFn real_fn = nullptr;
+    if (real_fn == nullptr) {
+        real_fn = reinterpret_cast<RealFn>(dlsym(RTLD_NEXT, "drmModeSetCrtc"));
+    }
+    if (real_fn == nullptr) {
+        errno = ENOSYS;
+        return -1;
+    }
+
+    bool should_log = drm_trace_enabled();
+    if (should_log) {
+        emit_drm_trace("set_crtc_entry fd=%d crtc=%u fb=%u xy=%u,%u connector_count=%d mode=%p",
+                       fd, crtc_id, buffer_id, x, y, count, reinterpret_cast<void*>(mode));
+    }
+    int ret = real_fn(fd, crtc_id, buffer_id, x, y, connectors, count, mode);
+    int saved_errno = errno;
+    if (should_log) {
+        emit_drm_trace("set_crtc_result ret=%d errno=%d crtc=%u fb=%u", ret, saved_errno,
+                       crtc_id, buffer_id);
+    }
+    errno = saved_errno;
+    return ret;
+}
+
 __attribute__((constructor)) static void tb321fu_composer_crash_capture_ctor() {
     g_trace_fd = static_cast<int>(
             syscall(SYS_openat, AT_FDCWD, kTracePath, O_WRONLY | O_APPEND | O_CLOEXEC, 0));
@@ -233,5 +691,9 @@ __attribute__((constructor)) static void tb321fu_composer_crash_capture_ctor() {
     install_handler(SIGABRT, &g_old_abrt);
 
     emit_status_line(g_trace_fd >= 0 ? "ctor-ready" : "ctor-no-trace-fd");
+    if (drm_trace_enabled()) {
+        emit_drm_trace("ctor-ready atomic trace enabled");
+        emit_sdm_trace("ctor-ready sdm trace enabled");
+    }
     dump_maps("ctor");
 }
