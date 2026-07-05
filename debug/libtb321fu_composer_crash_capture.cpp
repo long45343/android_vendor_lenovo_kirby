@@ -22,7 +22,7 @@ static constexpr const char* kSdmPrefix = "TB321FU_SDM";
 static constexpr int kMaxAtomicCommitLogs = 80;
 static constexpr int kMaxAtomicAddPropertyLogs = 240;
 static constexpr int kTrackedAtomicReqs = 64;
-static constexpr int kMaxSdmTraceLogs = 512;
+static constexpr int kMaxSdmTraceLogs = 20000;
 
 int g_trace_fd = -1;
 int g_kmsg_fd = -1;
