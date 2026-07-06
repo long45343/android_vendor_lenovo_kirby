@@ -13,7 +13,6 @@ service vendor.qti.hardware.display.composer /vendor/bin/hw/vendor.qti.hardware.
     interface aidl vendor.qti.hardware.display.config.IDisplayConfig/default
     user system
     group graphics drmrpc
-    capabilities SYS_NICE
     setenv LD_PRELOAD /vendor/lib64/libtb321fu_composer_crash_capture.so
     onrestart restart surfaceflinger
     socket pps stream 0660 system system
