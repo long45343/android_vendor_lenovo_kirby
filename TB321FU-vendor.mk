@@ -54,7 +54,11 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen71100_gmu.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/gen71100_gmu.bin \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen71100_sqe.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/gen71100_sqe.fw \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen71100_zap.mbn:$(TARGET_COPY_OUT_VENDOR)/firmware/gen71100_zap.mbn \
-    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gmu_gen70900.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/gmu_gen70900.bin
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/gmu_gen70900.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/gmu_gen70900.bin \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/novatek_ts_boe_fw.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/novatek_ts_boe_fw.bin \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/novatek_ts_boe_mp.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/novatek_ts_boe_mp.bin \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/novatek_ts_csot_fw.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/novatek_ts_csot_fw.bin \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/novatek_ts_csot_mp.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/novatek_ts_csot_mp.bin
 
 PRODUCT_PACKAGES += \
     btaudio_offload_if \
@@ -157,11 +161,11 @@ PRODUCT_PACKAGES += \
     libtinyxml2_1 \
     libwfddisplayconfig_vendor \
     vendor.aac.hardware.richtap.vibrator-V1-ndk_platform \
-    vendor.lenovo.hardware.battery-V4-ndk \
+    vendor.lenovo.hardware.battery-V3-ndk \
     vendor.lenovo.hardware.display-V2-ndk \
     vendor.lenovo.hardware.misc-V1-ndk \
     vendor.lenovo.hardware.performance-V1-ndk \
-    vendor.lenovo.hardware.touchscreen-V4-ndk \
+    vendor.lenovo.hardware.touchscreen-V2-ndk \
     vendor.qti.hardware.bluetooth_sar@1.0 \
     vendor.qti.hardware.bluetooth_sar@1.1 \
     vendor.qti.hardware.bttpi-V3-ndk \
@@ -195,6 +199,8 @@ PRODUCT_PACKAGES += \
 # Display services (added Phase 2)
 PRODUCT_PACKAGES += \
     tb321fu_android_graphics_mapper_qti_display_manifest \
+    init.qti.display_boot.rc \
+    init.qti.display_boot.sh \
     tb321fu_vendor_qti_display_allocator_init_rc \
     tb321fu_vendor_qti_display_allocator_manifest \
     tb321fu_vendor_qti_display_composer_init_rc \
@@ -216,7 +222,6 @@ PRODUCT_PACKAGES += \
     libfilefinder \
     tb321fu_stock_libdrm \
     tb321fu_stock_libdrmutils \
-    tb321fu_stock_libsdmdal \
     tb321fu_stock_vendor_qti_display_mapper_2_0 \
     tb321fu_stock_vendor_qti_display_mapper_3_0 \
     tb321fu_stock_vendor_qti_display_mapper_4_0 \
@@ -226,7 +231,6 @@ PRODUCT_PACKAGES += \
     tb321fu_stock_vendor_qti_display_mapperextensions_1_3 \
     tb321fu_stock_vendor_qti_display_config_v7_ndk \
     tb321fu_stock_vendor_qti_display_config_v11_ndk \
-    tb321fu_stock_vendor_qti_display_composer3_v1_ndk \
     tb321fu_stock_vendor_qti_display_demura_v1_ndk \
     vendor.qti.hardware.display.color-V1-ndk \
     vendor.qti.hardware.display.postproc-V1-ndk

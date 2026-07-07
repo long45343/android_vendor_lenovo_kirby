@@ -3016,6 +3016,7 @@ cc_prebuilt_library_shared {
     stem: "libsdmdal",
     strip: { none: true },
     compile_multilib: "64",
+    installable: false,
     soc_specific: true,
     check_elf_files: false,
 }
@@ -3217,7 +3218,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.lenovo.hardware.battery-V4-ndk",
+    name: "vendor.lenovo.hardware.battery-V3-ndk",
     owner: "lenovo",
     strip: {
         none: true,
@@ -3225,7 +3226,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/vendor.lenovo.hardware.battery-V4-ndk.so",
+                "proprietary/vendor/lib64/vendor.lenovo.hardware.battery-V3-ndk.so",
             ],
             shared_libs: [
                 "libbinder_ndk",
@@ -3317,7 +3318,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.lenovo.hardware.touchscreen-V4-ndk",
+    name: "vendor.lenovo.hardware.touchscreen-V2-ndk",
     owner: "lenovo",
     strip: {
         none: true,
@@ -3325,7 +3326,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/vendor.lenovo.hardware.touchscreen-V4-ndk.so",
+                "proprietary/vendor/lib64/vendor.lenovo.hardware.touchscreen-V2-ndk.so",
             ],
             shared_libs: [
                 "libbinder_ndk",
@@ -3596,7 +3597,7 @@ cc_prebuilt_binary {
                 "libcutils",
                 "liblog",
                 "libutils",
-                "vendor.lenovo.hardware.battery-V4-ndk",
+                "vendor.lenovo.hardware.battery-V3-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -3610,6 +3611,7 @@ cc_prebuilt_binary {
     },
     prefer: true,
     relative_install_path: "hw",
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/vendor.lenovo.hardware.battery-service.xml"],
     soc_specific: true,
 }
 
@@ -3675,6 +3677,7 @@ cc_prebuilt_binary {
     },
     prefer: true,
     relative_install_path: "hw",
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/vendor.lenovo.hardware.misc-service.xml"],
     soc_specific: true,
 }
 
@@ -3707,6 +3710,7 @@ cc_prebuilt_binary {
     },
     prefer: true,
     relative_install_path: "hw",
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/vendor.lenovo.hardware.performance-service.xml"],
     soc_specific: true,
 }
 
@@ -3725,7 +3729,7 @@ cc_prebuilt_binary {
                 "libutils",
                 "libhardware",
                 "libbinder_ndk",
-                "vendor.lenovo.hardware.touchscreen-V4-ndk",
+                "vendor.lenovo.hardware.touchscreen-V2-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -3739,6 +3743,7 @@ cc_prebuilt_binary {
     },
     prefer: true,
     relative_install_path: "hw",
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/vendor.lenovo.hardware.touchscreen-service.xml"],
     soc_specific: true,
 }
 
@@ -4092,7 +4097,7 @@ cc_prebuilt_binary {
     strip: {
         none: true,
     },
-    prefer: true,
+    prefer: false,
     soc_specific: true,
     check_elf_files: false,
 }
@@ -4234,7 +4239,7 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "64",
-    prefer: true,
+    prefer: false,
     soc_specific: true,
 }
 
@@ -4390,6 +4395,7 @@ cc_prebuilt_library_shared {
     strip: { none: true },
     compile_multilib: "64",
     soc_specific: true,
+    installable: false,
     check_elf_files: false,
 }
 
@@ -4650,10 +4656,11 @@ cc_prebuilt_binary {
     name: "android.hardware.security.keymint-service-qti",
     owner: "lenovo",
     strip: { none: true, },
-    srcs: ["proprietary/vendor/bin/hw/android.hardware.security.keymint-service-qti.pre_kmtrace_needed"],
+    srcs: ["proprietary/vendor/bin/hw/android.hardware.security.keymint-service-qti"],
     relative_install_path: "hw",
     shared_libs: ["liblog", "libcutils", "libutils", "libbinder_ndk", "libbase", "libhardware",
         "libhidlbase", "libcrypto", "libqtikeymint",
+        "libtb321fu_keymint_trace",
         "android.hardware.keymaster@4.0",
         "android.hardware.security.keymint-V3-lnv",
         "android.hardware.security.rkp-V3-lnv",
