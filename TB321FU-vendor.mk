@@ -73,6 +73,7 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-impl-qti \
     android.hardware.bluetooth@1.1-impl-qti \
     android.hardware.bluetooth@1.1-service-qti \
+    audio.bluetooth_qti.default \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
     android.hardware.soundtrigger@2.3-impl \
     audio.primary.pineapple \
@@ -81,6 +82,7 @@ PRODUCT_PACKAGES += \
     gralloc.default \
     libqtigatekeeper \
     sensors.dynamic_sensor_hal \
+    vendor.qti.hardware.bluetooth_audio@2.0-impl \
     vendor.qti.hardware.bluetooth_audio@2.1-impl \
     vendor.qti.hardware.bluetooth_sar@1.1-impl \
     vendor.qti.hardware.btconfigstore@1.0-impl \
