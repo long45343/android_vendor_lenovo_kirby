@@ -27,9 +27,12 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/init/vendor.lenovo.hardware.touchscreen-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.lenovo.hardware.touchscreen-service.rc \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/init/vendor.qti.hardware.capabilityconfigstore@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.qti.hardware.capabilityconfigstore@1.0-service.rc \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/init/vendor.qti.hardware.lights.service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.qti.hardware.lights.service.rc \
+    vendor/lenovo/TB321FU/proprietary/vendor/etc/seccomp_policy/codec2.vendor.base-arm64.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.base-arm64.policy \
+    vendor/lenovo/TB321FU/proprietary/vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.ext-arm64.policy \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/media_codecs_c2_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2_audio.xml \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/media_codecs_google_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_audio.xml \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/media_codecs_google_c2_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_c2_audio.xml \
+    vendor/lenovo/TB321FU/proprietary/vendor/etc/media_codecs_pineapple.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/media_codecs_pineapple.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_pineapple.xml \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml \
     vendor/lenovo/TB321FU/proprietary/vendor/etc/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml \
@@ -55,6 +58,7 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen71100_sqe.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/gen71100_sqe.fw \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/gen71100_zap.mbn:$(TARGET_COPY_OUT_VENDOR)/firmware/gen71100_zap.mbn \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/gmu_gen70900.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/gmu_gen70900.bin \
+    vendor/lenovo/TB321FU/proprietary/vendor/firmware/vpu33_4v.mbn:$(TARGET_COPY_OUT_VENDOR)/firmware/vpu33_4v.mbn \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/novatek_ts_boe_fw.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/novatek_ts_boe_fw.bin \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/novatek_ts_boe_mp.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/novatek_ts_boe_mp.bin \
     vendor/lenovo/TB321FU/proprietary/vendor/firmware/novatek_ts_csot_fw.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/novatek_ts_csot_fw.bin \
@@ -282,6 +286,35 @@ PRODUCT_PACKAGES += \
     vendor.qti.media.c2audio@1.0-service \
     sound_trigger.primary.pineapple \
     libsndcardparser
+
+# QTI Codec2 support. The video C2 service is a lazy HIDL HAL: init keeps the
+# service disabled until the framework requests the default IComponentStore.
+PRODUCT_PACKAGES += \
+    android.hardware.media.c2@1.0.vendor \
+    android.hardware.media.c2@1.1.vendor \
+    android.hardware.media.c2@1.2.vendor \
+    libavservices_minijail.vendor \
+    libcodec2.vendor \
+    libcodec2_hidl@1.0.vendor \
+    libcodec2_hidl@1.1.vendor \
+    libcodec2_hidl@1.2.vendor \
+    libcodec2_shim \
+    libcodec2_vndk.vendor \
+    libqcodec2_base \
+    libqcodec2_basecodec \
+    libqcodec2_core \
+    libqcodec2_cvpfilter \
+    libqcodec2_filterbase \
+    libqcodec2_hooks \
+    libqcodec2_imgtxrfilter \
+    libqcodec2_mockfilter \
+    libqcodec2_platform \
+    libqcodec2_streaminteg_filter \
+    libqcodec2_utils \
+    libqcodec2_v4l2codec \
+    libvideotxr \
+    qti.video.utils.videobufferlayout \
+    vendor.qti.media.c2@1.0-service
 
 # Audio config files (pineapple SKU)
 PRODUCT_COPY_FILES += \

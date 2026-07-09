@@ -5123,6 +5123,108 @@ cc_prebuilt_binary {
     init_rc: ["proprietary/vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc"],
 }
 
+cc_defaults {
+    name: "tb321fu_qti_codec2_64_prebuilt_defaults",
+    owner: "lenovo",
+    strip: { none: true, },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.media.c2@1.0-service",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/bin/hw/vendor.qti.media.c2@1.0-service"],
+    relative_install_path: "hw",
+    init_rc: ["proprietary/vendor/etc/init/vendor.qti.media.c2@1.0-service.rc"],
+    vintf_fragments: ["proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor.xml"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_base",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_base.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_basecodec",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_basecodec.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_core",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_core.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_cvpfilter",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_cvpfilter.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_filterbase",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_filterbase.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_hooks",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_hooks.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_imgtxrfilter",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_imgtxrfilter.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_mockfilter",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_mockfilter.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_platform",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_platform.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_streaminteg_filter",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_streaminteg_filter.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_utils",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_utils.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqcodec2_v4l2codec",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libqcodec2_v4l2codec.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libvideotxr",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libvideotxr.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "qti.video.utils.videobufferlayout",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/qti.video.utils.videobufferlayout.so"],
+}
+
 // ---- Audio shared libs ------------------------------------------------------
 
 cc_prebuilt_library_shared {

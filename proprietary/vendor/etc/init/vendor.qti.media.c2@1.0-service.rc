@@ -1,0 +1,10 @@
+service vendor-qti-media-c2-hal-1-0 /vendor/bin/hw/vendor.qti.media.c2@1.0-service
+    class hal
+    disabled
+    user mediacodec
+    group mediadrm camera drmrpc system
+    ioprio rt 4
+    writepid /dev/cpuset/foreground/tasks
+    interface android.hardware.media.c2@1.0::IComponentStore default
+    interface android.hardware.media.c2@1.1::IComponentStore default
+    interface android.hardware.media.c2@1.2::IComponentStore default
