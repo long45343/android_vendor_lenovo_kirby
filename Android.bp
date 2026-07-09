@@ -13,6 +13,314 @@ soong_namespace {
     ],
 }
 
+cc_defaults {
+    name: "tb321fu_stock_audio_64_prebuilt_defaults",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "audio.primary.pineapple",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/hw/audio.primary.pineapple.so"],
+    relative_install_path: "hw",
+    prefer: true,
+    shared_libs: [
+        "android.hidl.allocator@1.0",
+        "android.hidl.memory@1.0",
+        "libagm",
+        "libar-pal",
+        "libaudioutils",
+        "libbase",
+        "libc++",
+        "libcutils",
+        "libexpat",
+        "libfmq",
+        "libhidlbase",
+        "libhidlmemory",
+        "liblog",
+        "libprocessgroup",
+        "libutils",
+        "vendor.qti.hardware.AGMIPC@1.0",
+        "vendor.qti.hardware.AGMIPC@1.0-impl",
+        "vendor.qti.hardware.pal@1.0",
+        "vendor.qti.hardware.pal@1.0-impl",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "sound_trigger.primary.pineapple",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/hw/sound_trigger.primary.pineapple.so"],
+    relative_install_path: "hw",
+    prefer: true,
+    shared_libs: [
+        "libVoiceSdk",
+        "libar-pal",
+        "libaudioutils",
+        "libbase",
+        "libc++",
+        "libcutils",
+        "libexpat",
+        "libhidlbase",
+        "liblog",
+        "libprocessgroup",
+        "libutils",
+        "vendor.qti.hardware.ListenSoundModel@1.0",
+        "vendor.qti.hardware.ListenSoundModel@1.0-impl",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libVoiceSdk",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libVoiceSdk.so"],
+    prefer: true,
+    shared_libs: [
+        "libEGL",
+        "libGLESv2",
+        "libGLESv3",
+        "liblog",
+        "libtensorflowlite_c",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libar-acdb",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libar-acdb.so"],
+    prefer: true,
+    shared_libs: [
+        "libc++",
+        "liblx-osal",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libar-gpr",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libar-gpr.so"],
+    prefer: true,
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "liblx-osal",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libar-pal",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libar-pal.so"],
+    prefer: true,
+    shared_libs: [
+        "libPeripheralStateUtils",
+        "libagmclient",
+        "libar-gsl",
+        "libarmemlog",
+        "libaudioroute",
+        "libc++",
+        "libcutils",
+        "libexpat",
+        "libhidlbase",
+        "liblog",
+        "liblx-osal",
+        "libtinyalsa",
+        "libtinycompress",
+        "libutilscallstack",
+        "libvui_intf",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libats",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libats.so"],
+    prefer: true,
+    shared_libs: [
+        "libar-acdb",
+        "libar-gsl",
+        "libc++",
+        "libcutils",
+        "libdiag",
+        "liblx-osal",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "liblistensoundmodel2vendor",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/liblistensoundmodel2vendor.so"],
+    prefer: true,
+    shared_libs: [
+        "libVoiceSdk",
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libtensorflowlite_c",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "liblx-ar_util",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/liblx-ar_util.so"],
+    prefer: true,
+    shared_libs: [
+        "libc++",
+        "liblog",
+        "liblx-osal",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "liblx-osal",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/liblx-osal.so"],
+    prefer: true,
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libdiag",
+        "libion",
+        "liblog",
+        "libpdmapper",
+        "libpdnotifier",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libpdmapper",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libpdmapper.so"],
+    prefer: true,
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libjson",
+        "liblog",
+        "libqmi_cci",
+        "libqmi_common_so",
+        "libqmi_encdec",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libpdnotifier",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libpdnotifier.so"],
+    prefer: true,
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libqmi_cci",
+        "libqmi_common_so",
+        "libqmi_encdec",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libvui_intf",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libvui_intf.so"],
+    prefer: true,
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "liblx-osal",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.AGMIPC@1.0-impl",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.AGMIPC@1.0-impl.so"],
+    prefer: true,
+    shared_libs: [
+        "libagm",
+        "libar-gsl",
+        "libbase",
+        "libc++",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "liblog",
+        "libutilscallstack",
+        "libutils",
+        "vendor.qti.hardware.AGMIPC@1.0",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.ListenSoundModel@1.0",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.ListenSoundModel@1.0.so"],
+    prefer: true,
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.ListenSoundModel@1.0-impl",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.ListenSoundModel@1.0-impl.so"],
+    prefer: true,
+    shared_libs: [
+        "android.hidl.allocator@1.0",
+        "android.hidl.memory@1.0",
+        "libbase",
+        "libc++",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "libhidlmemory",
+        "libhidltransport",
+        "liblistensoundmodel2vendor",
+        "liblog",
+        "libutils",
+        "vendor.qti.hardware.ListenSoundModel@1.0",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.pal@1.0-impl",
+    defaults: ["tb321fu_stock_audio_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.pal@1.0-impl.so"],
+    prefer: true,
+    shared_libs: [
+        "android.hidl.allocator@1.0",
+        "android.hidl.memory@1.0",
+        "libar-pal",
+        "libbase",
+        "libc++",
+        "libcutils",
+        "libfmq",
+        "libhardware",
+        "libhidlbase",
+        "libhidlmemory",
+        "libhidltransport",
+        "liblog",
+        "libutils",
+        "vendor.qti.hardware.pal@1.0",
+    ],
+}
+
 cc_prebuilt_library_shared {
     name: "btaudio_offload_if",
     owner: "lenovo",
@@ -1306,7 +1614,7 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "64",
-    prefer: false,
+    prefer: true,
     soc_specific: true,
 }
 
@@ -3580,6 +3888,33 @@ prebuilt_etc {
     owner: "lenovo",
     src: "proprietary/vendor/etc/thermal-engine_cpu_0.conf",
     filename_from_src: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "aw882xx_cali",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/aw882xx_cali",
+            ],
+            shared_libs: [
+                "libtinyalsa",
+                "liblog",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
     soc_specific: true,
 }
 
