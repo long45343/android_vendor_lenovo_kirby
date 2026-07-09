@@ -711,6 +711,51 @@ cc_prebuilt_library_shared {
     soc_specific: true,
 }
 
+cc_prebuilt_binary {
+    name: "android.hardware.bluetooth@1.1-service-qti",
+    owner: "lenovo",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libhidlbase",
+                "libbinder_ndk",
+                "android.hardware.bluetooth@1.0",
+                "android.hardware.bluetooth@1.1",
+                "android.hardware.bluetooth@1.0-impl-qti",
+                "android.hardware.bluetooth@1.1-impl-qti",
+                "vendor.qti.hardware.bttpi-V3-ndk",
+                "libsoc_helper",
+                "vendor.qti.hardware.fm@1.0",
+                "com.dsi.ant@1.0",
+                "vendor.qti.hardware.bluetooth_sar@1.0",
+                "vendor.qti.hardware.bluetooth_sar@1.1",
+                "vendor.qti.hardware.bttpi-impl",
+                "vendor.qti.hardware.btconfigstore@1.0",
+                "vendor.qti.hardware.btconfigstore@2.0",
+                "libqti_vndfwk_detect_vendor",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    init_rc: ["proprietary/vendor/etc/init/android.hardware.bluetooth@1.1-service-qti.rc"],
+    soc_specific: true,
+}
+
 cc_prebuilt_library_shared {
     name: "android.hardware.graphics.mapper@4.0-impl-qti-display",
     owner: "lenovo",
@@ -1035,6 +1080,38 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "vendor.qti.hardware.btconfigstore@2.0",
+                "android.hardware.bluetooth@1.0-impl-qti",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.btconfigstore@1.0-impl",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libcutils",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "vendor.qti.hardware.btconfigstore@1.0",
                 "android.hardware.bluetooth@1.0-impl-qti",
                 "libc++",
                 "libc",
@@ -1695,6 +1772,36 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbluetooth_audio_session_aidl",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libbt-hidlclient",
+    owner: "lenovo",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libbt-hidlclient.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libhidlbase",
+                "android.hardware.bluetooth@1.0",
+                "com.dsi.ant@1.0",
+                "vendor.qti.hardware.fm@1.0",
+                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -5416,6 +5523,170 @@ cc_prebuilt_library_shared {
             shared_libs: ["liblog", "libcutils", "libutils", "libcrypto", "libion", "libdmabufheap", "libvmmem", "libc++", "libc", "libm", "libdl"],
         },
     },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+// ---- SSG TrustZone daemon path ---------------------------------------------
+cc_prebuilt_binary {
+    name: "ssgqmigd",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/ssgqmigd"],
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "ssgtzd",
+    owner: "lenovo",
+    strip: { none: true, },
+    srcs: ["proprietary/vendor/bin/ssgtzd"],
+    init_rc: ["proprietary/vendor/etc/init/ssgtzd.rc"],
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+prebuilt_etc {
+    name: "tb321fu_ssg_ta_config",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/ssg/ta_config.json",
+    filename: "ta_config.json",
+    sub_dir: "ssg",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_ssg_tz_whitelist",
+    owner: "lenovo",
+    src: "proprietary/vendor/etc/ssg/tz_whitelist.json",
+    filename: "tz_whitelist.json",
+    sub_dir: "ssg",
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libconfigdb",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libconfigdb.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdsi_netctrl",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libdsi_netctrl.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdsutils",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libdsutils.so"] } },
+    shared_libs: ["libnetutils"],
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libnicm",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libnicm.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libnicm_dsi",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libnicm_dsi.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libnicm_utils",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libnicm_utils.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqdi",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libqdi.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqmi",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libqmi.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqmi_client_helper",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libqmi_client_helper.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqmi_client_qmux",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libqmi_client_qmux.so"] } },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libxml",
+    owner: "lenovo",
+    strip: { none: true, },
+    target: { android_arm64: { srcs: ["proprietary/vendor/lib64/libxml.so"] } },
     compile_multilib: "64",
     prefer: true,
     soc_specific: true,

@@ -72,6 +72,7 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth.audio-impl-qti \
     android.hardware.bluetooth@1.0-impl-qti \
     android.hardware.bluetooth@1.1-impl-qti \
+    android.hardware.bluetooth@1.1-service-qti \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
     android.hardware.soundtrigger@2.3-impl \
     audio.primary.pineapple \
@@ -82,6 +83,7 @@ PRODUCT_PACKAGES += \
     sensors.dynamic_sensor_hal \
     vendor.qti.hardware.bluetooth_audio@2.1-impl \
     vendor.qti.hardware.bluetooth_sar@1.1-impl \
+    vendor.qti.hardware.btconfigstore@1.0-impl \
     vendor.qti.hardware.btconfigstore@2.0-impl \
     vendor.qti.hardware.bttpi-impl \
     vendor.qti.hardware.capabilityconfigstore@1.0-impl \
@@ -92,6 +94,7 @@ PRODUCT_PACKAGES += \
     lib_bt_aptx \
     lib_bt_ble \
     lib_bt_bundle \
+    libbt-hidlclient \
     libaacvibrator \
     libadreno_app_profiles \
     libadreno_utils \
@@ -250,7 +253,26 @@ PRODUCT_PACKAGES += \
     libmdmdetect \
     libperipheral_client
 
+# SSG TrustZone daemon path used by Bluetooth peripheral registration.
+PRODUCT_PACKAGES += \
+    ssgqmigd \
+    ssgtzd \
+    tb321fu_ssg_ta_config \
+    tb321fu_ssg_tz_whitelist \
+    libconfigdb \
+    libdsi_netctrl \
+    libdsutils \
+    libnicm \
+    libnicm_dsi \
+    libnicm_utils \
+    libqdi \
+    libqmi \
+    libqmi_client_helper \
+    libqmi_client_qmux \
+    libxml
+
 PRODUCT_COPY_FILES += \
+    vendor/lenovo/TB321FU/proprietary/vendor/bt_firmware/.keep:$(TARGET_COPY_OUT_VENDOR)/bt_firmware/.keep
 
 # Audio service binaries and libs (Phase 2)
 PRODUCT_PACKAGES += \
