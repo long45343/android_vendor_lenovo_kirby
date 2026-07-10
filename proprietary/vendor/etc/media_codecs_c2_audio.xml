@@ -65,7 +65,8 @@
             <Limit name="bitrate" range="1-100000000" />
             <Limit name="concurrent-instances" max="2" />
         </MediaCodec>
-        <MediaCodec name="c2.qti.flac.sw.decoder" type="audio/flac">
+        <!-- TB321FU: keep broken QTI FLAC decoder out of app-visible selection. -->
+        <MediaCodec name="c2.qti.flac.sw.decoder" type="audio/flac" enabled="false">
             <Limit name="channel-count" max="8" />
             <Limit name="sample-rate" ranges="8000-192000" />
             <Limit name="bitrate" range="1-9216000" />
