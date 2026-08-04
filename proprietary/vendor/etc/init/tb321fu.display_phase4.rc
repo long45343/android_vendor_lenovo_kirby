@@ -1,0 +1,14 @@
+on property:init.svc.qti_display_boot=stopped
+    setprop vendor.display.disable_sdr_dimming 1
+    setprop vendor.display.enable_display_extensions 0
+    setprop vendor.display.enable_dpps_dynamic_fps 0
+    setprop vendor.display.enable_hdr10_gpu_target 0
+    setprop vendor.display.enable_latch_media_content 0
+    setprop vendor.display.enable_qsync_idle 0
+    setprop vendor.display.enable_rc_support 0
+    setprop vendor.display.use_smooth_motion 0
+    setprop vendor.display.disable_hdr_lut_gen 1
+    setprop vendor.display.disable_idle_fps_switch 1
+    setprop vendor.display.disable_idle_time_hdr 1
+    setprop vendor.display.disable_idle_time_video 1
+    setprop vendor.display.hwc_disable_hdr 1

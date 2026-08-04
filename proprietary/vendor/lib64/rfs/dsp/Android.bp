@@ -1,0 +1,323 @@
+// ZUX camera cDSP remote filesystem prebuilts for TB321FU.
+
+cc_defaults {
+    name: "tb321fu_camera_rfs_dsp_defaults",
+    relative_install_path: "rfs/dsp",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQ6MSFR_manager_skel_so",
+    owner: "lenovo",
+    srcs: ["libQ6MSFR_manager_skel.so"],
+    stem: "libQ6MSFR_manager_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnCpu_so",
+    owner: "lenovo",
+    srcs: ["libQnnCpu.so"],
+    stem: "libQnnCpu",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnGpu_so",
+    owner: "lenovo",
+    srcs: ["libQnnGpu.so"],
+    stem: "libQnnGpu",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtp_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtp.so"],
+    stem: "libQnnHtp",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpNetRunExtensions_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpNetRunExtensions.so"],
+    stem: "libQnnHtpNetRunExtensions",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpPrepare_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpPrepare.so"],
+    stem: "libQnnHtpPrepare",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpProfilingReader_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpProfilingReader.so"],
+    stem: "libQnnHtpProfilingReader",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV68CalculatorStub_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV68CalculatorStub.so"],
+    stem: "libQnnHtpV68CalculatorStub",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV68Skel_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV68Skel.so"],
+    stem: "libQnnHtpV68Skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV68Stub_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV68Stub.so"],
+    stem: "libQnnHtpV68Stub",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV69CalculatorStub_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV69CalculatorStub.so"],
+    stem: "libQnnHtpV69CalculatorStub",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV69Skel_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV69Skel.so"],
+    stem: "libQnnHtpV69Skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV69Stub_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV69Stub.so"],
+    stem: "libQnnHtpV69Stub",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV73CalculatorStub_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV73CalculatorStub.so"],
+    stem: "libQnnHtpV73CalculatorStub",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV73Skel_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV73Skel.so"],
+    stem: "libQnnHtpV73Skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV73Stub_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV73Stub.so"],
+    stem: "libQnnHtpV73Stub",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV75CalculatorStub_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV75CalculatorStub.so"],
+    stem: "libQnnHtpV75CalculatorStub",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnHtpV75Stub_so",
+    owner: "lenovo",
+    srcs: ["libQnnHtpV75Stub.so"],
+    stem: "libQnnHtpV75Stub",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnSystem_so",
+    owner: "lenovo",
+    srcs: ["libQnnSystem.so"],
+    stem: "libQnnSystem",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libQnnTFLiteDelegate_so",
+    owner: "lenovo",
+    srcs: ["libQnnTFLiteDelegate.so"],
+    stem: "libQnnTFLiteDelegate",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libVppAisQnnHtp_so",
+    owner: "lenovo",
+    srcs: ["libVppAisQnnHtp.so"],
+    stem: "libVppAisQnnHtp",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libVppFrcQnnHtp_so",
+    owner: "lenovo",
+    srcs: ["libVppFrcQnnHtp.so"],
+    stem: "libVppFrcQnnHtp",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libapn_dsp_skel_so",
+    owner: "lenovo",
+    srcs: ["libapn_dsp_skel.so"],
+    stem: "libapn_dsp_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libdpp_engine_skel_so",
+    owner: "lenovo",
+    srcs: ["libdpp_engine_skel.so"],
+    stem: "libdpp_engine_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libdspCV_skel_so",
+    owner: "lenovo",
+    srcs: ["libdspCV_skel.so"],
+    stem: "libdspCV_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libfastcvadsp_so",
+    owner: "lenovo",
+    srcs: ["libfastcvadsp.so"],
+    stem: "libfastcvadsp",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libfastcvdsp_skel_so",
+    owner: "lenovo",
+    srcs: ["libfastcvdsp_skel.so"],
+    stem: "libfastcvdsp_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libhdr_skel_so",
+    owner: "lenovo",
+    srcs: ["libhdr_skel.so"],
+    stem: "libhdr_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libhme_dsp_skel_so",
+    owner: "lenovo",
+    srcs: ["libhme_dsp_skel.so"],
+    stem: "libhme_dsp_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libmobilenet_dsp_frc_so",
+    owner: "lenovo",
+    srcs: ["libmobilenet_dsp_frc.so"],
+    stem: "libmobilenet_dsp_frc",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libmobilenet_dsp_frc_networks_so",
+    owner: "lenovo",
+    srcs: ["libmobilenet_dsp_frc_networks.so"],
+    stem: "libmobilenet_dsp_frc_networks",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libscveT2T_skel_so",
+    owner: "lenovo",
+    srcs: ["libscveT2T_skel.so"],
+    stem: "libscveT2T_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libvpp_ais_so",
+    owner: "lenovo",
+    srcs: ["libvpp_ais.so"],
+    stem: "libvpp_ais",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libvpp_ais_networks_so",
+    owner: "lenovo",
+    srcs: ["libvpp_ais_networks.so"],
+    stem: "libvpp_ais_networks",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libvpp_frc_so",
+    owner: "lenovo",
+    srcs: ["libvpp_frc.so"],
+    stem: "libvpp_frc",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libvpp_svc_skel_so",
+    owner: "lenovo",
+    srcs: ["libvpp_svc_skel.so"],
+    stem: "libvpp_svc_skel",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libvpp_vqa_networks_so",
+    owner: "lenovo",
+    srcs: ["libvpp_vqa_networks.so"],
+    stem: "libvpp_vqa_networks",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libvpt_action_recognition_so",
+    owner: "lenovo",
+    srcs: ["libvpt_action_recognition.so"],
+    stem: "libvpt_action_recognition",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_rfs_dsp_libworker_pool_so",
+    owner: "lenovo",
+    srcs: ["libworker_pool.so"],
+    stem: "libworker_pool",
+    defaults: ["tb321fu_camera_rfs_dsp_defaults"],
+}
+

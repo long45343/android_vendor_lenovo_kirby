@@ -1,0 +1,22 @@
+# TB321FU DRM/Widevine startup hardening.
+#
+# The stock Widevine APEX declares vendor.drm-widevine-hal as a non-disabled
+# class-hal service. On this bring-up tree that lets init start the service
+# during early boot, before the rest of the encrypted runtime has settled, and
+# the same service can later be requested through its AIDL interface. Keep the
+# stock binary and permissions, but make the service lazy so only the framework
+# DRM request starts it.
+
+on property:apex.all.ready=true
+    mkdir /data/vendor/mediadrm 0770 media mediadrm
+
+service vendor.drm-widevine-hal /apex/com.google.android.widevine/bin/hw/android.hardware.drm-service.widevine
+    interface aidl android.hardware.drm.IDrmFactory/widevine
+    class hal
+    user media
+    group media mediadrm drmrpc system
+    ioprio rt 4
+    task_profiles ProcessCapacityHigh
+    disabled
+    oneshot
+    override

@@ -1,0 +1,10 @@
+# Keep mlid auto-started for GNSS bring-up, but oneshot until persistence is
+# validated on TB321FU.
+
+service mlid /vendor/bin/mlid
+    override
+    class late_start
+    oneshot
+    user gps
+    group gps
+    socket mlid stream 0666 gps gps

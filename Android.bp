@@ -4,7 +4,7 @@
 
 soong_namespace {
     imports: [
-        "device/lenovo/TB321FU",
+        "device/lenovo/kirby",
         "hardware/qcom-caf/sm8650",
         "hardware/qcom-caf/wlan",
         "vendor/qcom/opensource/commonsys/display",
@@ -2583,6 +2583,115 @@ cc_prebuilt_library_shared {
     soc_specific: true,
     check_elf_files: false,
 }
+// M9.627: narrowly restore the accepted M9.626 DRM/Widevine/WFD payloads.
+// Unique module names avoid shadowing source-built interface libraries.
+cc_defaults {
+    name: "tb321fu_stock_supplement_64_prebuilt_defaults",
+    owner: "lenovo",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+prebuilt_apex {
+    name: "com.google.android.widevine.nonupdatable",
+    owner: "lenovo",
+    src: "proprietary/vendor/apex/com.google.android.widevine.nonupdatable.apex",
+    filename: "com.google.android.widevine.nonupdatable.apex",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_stock_hdcp1prov",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/bin/hdcp1prov"],
+    stem: "hdcp1prov",
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_stock_hdcp2p2prov",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/bin/hdcp2p2prov"],
+    stem: "hdcp2p2prov",
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_stock_wfdhdcphalservice",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/bin/wfdhdcphalservice"],
+    stem: "wfdhdcphalservice",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libhdcp1prov",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libhdcp1prov.so"],
+    stem: "libhdcp1prov",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libhdcp2p2prov",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libhdcp2p2prov.so"],
+    stem: "libhdcp2p2prov",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libhdcpsrm",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libhdcpsrm.so"],
+    stem: "libhdcpsrm",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libmm_hdcpmgr",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libmm-hdcpmgr.so"],
+    stem: "libmm-hdcpmgr",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libmmosal_vendor",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libmmosal_vendor.so"],
+    stem: "libmmosal_vendor",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libwfdcommonutils_proprietary",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libwfdcommonutils_proprietary.so"],
+    stem: "libwfdcommonutils_proprietary",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libwfdhdcpcp",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libwfdhdcpcp.so"],
+    stem: "libwfdhdcpcp",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libwfdhdcpservice_proprietary",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libwfdhdcpservice_proprietary.so"],
+    stem: "libwfdhdcpservice_proprietary",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libwfdmodulehdcpsession",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libwfdmodulehdcpsession.so"],
+    stem: "libwfdmodulehdcpsession",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_stock_libwfdutils_proprietary",
+    defaults: ["tb321fu_stock_supplement_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libwfdutils_proprietary.so"],
+    stem: "libwfdutils_proprietary",
+}
 
 cc_prebuilt_library_shared {
     name: "libgrallocutils",
@@ -4388,14 +4497,6 @@ cc_prebuilt_binary {
     soc_specific: true,
 }
 
-sh_binary {
-    name: "init.kernel.post_boot-memory",
-    owner: "lenovo",
-    src: "proprietary/vendor/bin/init.kernel.post_boot-memory.sh",
-    filename: "init.kernel.post_boot-memory.sh",
-    soc_specific: true,
-}
-
 cc_prebuilt_binary {
     name: "qseecomd",
     owner: "lenovo",
@@ -4405,7 +4506,6 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/qseecomd",
             ],
             shared_libs: [
-                "libtb321fu_qseecomd_trace",
                 "libcutils",
                 "libutils",
                 "liblog",
@@ -4425,16 +4525,6 @@ cc_prebuilt_binary {
         none: true,
     },
     prefer: true,
-    soc_specific: true,
-}
-
-cc_library_shared {
-    name: "libtb321fu_qseecomd_trace",
-    owner: "lenovo",
-    srcs: ["debug/libtb321fu_qseecomd_trace.cpp"],
-    version_script: "debug/libtb321fu_qseecomd_trace.map.txt",
-    shared_libs: ["libdl", "liblog", "libc"],
-    compile_multilib: "64",
     soc_specific: true,
 }
 
@@ -4563,7 +4653,6 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/hw/vendor.qti.hardware.display.composer-service",
             ],
             shared_libs: [
-                "libtb321fu_composer_crash_capture",
                 "libbinder",
                 "libhardware",
                 "libhistogram",
@@ -4616,20 +4705,6 @@ cc_prebuilt_binary {
     check_elf_files: false,
 }
 
-cc_library_shared {
-    name: "libtb321fu_composer_crash_capture",
-    owner: "lenovo",
-    srcs: ["debug/libtb321fu_composer_crash_capture.cpp"],
-    header_libs: ["libdrm_headers"],
-    shared_libs: [
-        "libc",
-        "libdl",
-        "liblog",
-    ],
-    compile_multilib: "64",
-    soc_specific: true,
-}
-
 prebuilt_etc {
     name: "tb321fu_vendor_qti_display_composer_init_rc",
     owner: "lenovo",
@@ -4646,14 +4721,6 @@ prebuilt_etc_xml {
     filename: "tb321fu.vendor.qti.hardware.display.composer-service.xml",
     sub_dir: "vintf/manifest",
     soc_specific: true,
-}
-
-cc_library_shared {
-    name: "libtb321fu_composer3_v2_vendor_anchor",
-    owner: "lenovo",
-    srcs: ["debug/tb321fu_composer3_v2_vendor_anchor.cpp"],
-    shared_libs: ["android.hardware.graphics.composer3-V2-ndk"],
-    vendor: true,
 }
 
 cc_prebuilt_binary {
@@ -4891,6 +4958,17 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "tb321fu_stock_vendor_qti_display_config_v5_ndk",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.config-V5-ndk.so"],
+    stem: "vendor.qti.hardware.display.config-V5-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
     name: "tb321fu_stock_vendor_qti_display_config_v7_ndk",
     owner: "lenovo",
     srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.display.config-V7-ndk.so"],
@@ -5116,12 +5194,12 @@ cc_prebuilt_binary {
     strip: { none: true, },
     srcs: ["proprietary/vendor/bin/hw/vendor.qti.media.c2audio@1.0-service"],
     shared_libs: [
-        "android.hardware.media.c2@1.0",
+        "tb321fu_row_android_hardware_media_c2_1_0",
         "libavservices_minijail",
         "libbinder",
         "libc++",
         "libc",
-        "libcodec2_hidl@1.0",
+        "tb321fu_row_libcodec2_hidl_1_0",
         "libcodec2_vndk",
         "libcutils",
         "libdl",
@@ -5314,6 +5392,65 @@ cc_defaults {
     check_elf_files: false,
 }
 
+// Process-private Stock HIDL ABIs. The Qualcomm audio/Dolby stores use the
+// ROW 1.0 pair; the Qualcomm video store needs the complete ZUI .187
+// 1.0/1.1/1.2 family that matches its 264-byte ComponentStore allocation.
+cc_prebuilt_library_shared {
+    name: "tb321fu_row_android_hardware_media_c2_1_0",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/android.hardware.media.c2@1.0.dolby.so"],
+    stem: "android.hardware.media.c2@1.0.dolby",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_row_libcodec2_hidl_1_0",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libcodec2_hidl@1.0.dolby.so"],
+    stem: "libcodec2_hidl@1.0.dolby",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_zui_android_hardware_media_c2_1_0_qti",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/android.hardware.media.c2@1.0.qti.so"],
+    stem: "android.hardware.media.c2@1.0.qti",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_zui_android_hardware_media_c2_1_1_qti",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/android.hardware.media.c2@1.1.qti.so"],
+    stem: "android.hardware.media.c2@1.1.qti",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_zui_android_hardware_media_c2_1_2_qti",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/android.hardware.media.c2@1.2.qti.so"],
+    stem: "android.hardware.media.c2@1.2.qti",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_zui_libcodec2_hidl_1_0_qti",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libcodec2_hidl@1.0.qti.so"],
+    stem: "libcodec2_hidl@1.0.qti",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_zui_libcodec2_hidl_1_1_qti",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libcodec2_hidl@1.1.qti.so"],
+    stem: "libcodec2_hidl@1.1.qti",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_zui_libcodec2_hidl_1_2_qti",
+    defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
+    srcs: ["proprietary/vendor/lib64/libcodec2_hidl@1.2.qti.so"],
+    stem: "libcodec2_hidl@1.2.qti",
+}
+
 cc_prebuilt_binary {
     name: "vendor.qti.media.c2@1.0-service",
     defaults: ["tb321fu_qti_codec2_64_prebuilt_defaults"],
@@ -5441,15 +5578,6 @@ cc_prebuilt_binary {
 }
 
 // ---- KeyMint service -------------------------------------------------------
-cc_library_shared {
-    name: "libtb321fu_keymint_trace",
-    owner: "lenovo",
-    srcs: ["debug/libtb321fu_keymint_trace.cpp"],
-    shared_libs: ["libdl", "liblog", "libc"],
-    compile_multilib: "64",
-    soc_specific: true,
-}
-
 cc_prebuilt_binary {
     name: "android.hardware.security.keymint-service-qti",
     owner: "lenovo",
@@ -5458,7 +5586,6 @@ cc_prebuilt_binary {
     relative_install_path: "hw",
     shared_libs: ["liblog", "libcutils", "libutils", "libbinder_ndk", "libbase", "libhardware",
         "libhidlbase", "libcrypto", "libqtikeymint",
-        "libtb321fu_keymint_trace",
         "android.hardware.keymaster@4.0",
         "android.hardware.security.keymint-V3-lnv",
         "android.hardware.security.rkp-V3-lnv",
@@ -5484,19 +5611,6 @@ cc_prebuilt_binary {
     prefer: true,
     soc_specific: true,
     init_rc: ["proprietary/vendor/etc/init/android.hardware.gatekeeper-service-spu-qti.rc"],
-}
-
-cc_prebuilt_binary {
-    name: "android.hardware.security.keymint-service-spu-qti",
-    owner: "lenovo",
-    strip: { none: true, },
-    srcs: ["proprietary/vendor/bin/hw/android.hardware.security.keymint-service-spu-qti"],
-    relative_install_path: "hw",
-    check_elf_files: false,
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-    init_rc: ["proprietary/vendor/etc/init/android.hardware.security.keymint-service-spu-qti.rc"],
 }
 
 cc_prebuilt_binary {

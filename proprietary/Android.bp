@@ -1,0 +1,3637 @@
+// Camera bring-up supplement for TB321FU. Camera blobs are aligned to ZUX/ZUI
+// 17.5 1.5.10.106 while display blobs remain managed separately.
+// This file lives under proprietary/ so prebuilt srcs stay inside the Soong package.
+
+cc_defaults {
+    name: "tb321fu_sensors_64_prebuilt_defaults",
+    owner: "lenovo",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_sensors_qti",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/bin/sensors.qti"],
+    stem: "sensors.qti",
+    init_rc: ["vendor/etc/init/vendor.sensors.qti.rc"],
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_sensors_sscrpcd",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/bin/sscrpcd"],
+    stem: "sscrpcd",
+    init_rc: ["vendor/etc/init/vendor.sensors.sscrpcd.rc"],
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_sensorscalibrate_service",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/bin/hw/vendor.qti.hardware.sensorscalibrate-service"],
+    stem: "vendor.qti.hardware.sensorscalibrate-service",
+    relative_install_path: "hw",
+    init_rc: ["vendor/etc/init/vendor.qti.hardware.sensorscalibrate-service.rc"],
+    vintf_fragments: ["vendor/etc/vintf/manifest/vendor.qti.hardware.sensorscalibrate.xml"],
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_hal_qsh",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/sensors.qsh.so"],
+    stem: "sensors.qsh",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libqsh",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libqsh.so"],
+    stem: "libqsh",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libqsh_ble_pb",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libqsh_ble_pb.so"],
+    stem: "libqsh_ble_pb",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libqsh_wifi_test",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libqsh_wifi_test.so"],
+    stem: "libqsh_wifi_test",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsensorslog",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsensorslog.so"],
+    stem: "libsensorslog",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsensorcal",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsensorcal.so"],
+    stem: "libsensorcal",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsns_device_mode_stub",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsns_device_mode_stub.so"],
+    stem: "libsns_device_mode_stub",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsns_dynamic_loader_stub",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsns_dynamic_loader_stub.so"],
+    stem: "libsns_dynamic_loader_stub",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsns_registry_skel",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsns_registry_skel.so"],
+    stem: "libsns_registry_skel",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsns_remote_proc_state_stub",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsns_remote_proc_state_stub.so"],
+    stem: "libsns_remote_proc_state_stub",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsnsapi_full",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsnsapi-full.so"],
+    stem: "libsnsapi-full",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsnsdiaglog",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsnsdiaglog.so"],
+    stem: "libsnsdiaglog",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libsnsutils",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libsnsutils.so"],
+    stem: "libsnsutils",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensors_libssc_default_listener",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libssc_default_listener.so"],
+    stem: "libssc_default_listener",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_sensorscalibrate_v1_ndk",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/vendor.qti.hardware.sensorscalibrate-V1-ndk.so"],
+    stem: "vendor.qti.hardware.sensorscalibrate-V1-ndk",
+}
+
+cc_prebuilt_library_shared {
+    name: "libhidparser",
+    defaults: ["tb321fu_sensors_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libhidparser.so"],
+    stem: "libhidparser",
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_camera_provider_service_64",
+    owner: "lenovo",
+    srcs: ["vendor/bin/hw/vendor.qti.camera.provider-service_64"],
+    stem: "vendor.qti.camera.provider-service_64",
+    relative_install_path: "hw",
+    init_rc: ["vendor/etc/init/vendor.qti.camera.provider-service_64.rc"],
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_fastrpc_adsprpcd",
+    owner: "lenovo",
+    srcs: ["vendor/bin/adsprpcd"],
+    stem: "adsprpcd",
+    init_rc: ["vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc"],
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_fastrpc_cdsprpcd",
+    owner: "lenovo",
+    srcs: ["vendor/bin/cdsprpcd"],
+    stem: "cdsprpcd",
+    init_rc: ["vendor/etc/init/vendor.qti.cdsprpc-service.rc"],
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_fastrpc_libadsprpc",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libadsprpc.so"],
+    stem: "libadsprpc",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_fastrpc_libadsp_default_listener",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libadsp_default_listener.so"],
+    stem: "libadsp_default_listener",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_fastrpc_libcdsp_default_listener",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcdsp_default_listener.so"],
+    stem: "libcdsp_default_listener",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+prebuilt_etc {
+    name: "tb321fu_camera_provider_vintf_manifest",
+    owner: "lenovo",
+    src: "vendor/etc/vintf/manifest/vendor.qti.camera.provider.xml",
+    filename: "vendor.qti.camera.provider.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_camera_aon_vintf_manifest",
+    owner: "lenovo",
+    src: "vendor/etc/vintf/manifest/vendor.qti.camera.aon-impl.xml",
+    filename: "vendor.qti.camera.aon-impl.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_camera_offlinecamera_vintf_manifest",
+    owner: "lenovo",
+    src: "vendor/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml",
+    filename: "vendor.qti.camera.offlinecamera-impl.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_camera_postproc_vintf_manifest",
+    owner: "lenovo",
+    src: "vendor/etc/vintf/manifest/vendor.qti.camera.postproc-impl.xml",
+    filename: "vendor.qti.camera.postproc-impl.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_display_config_v2_ndk",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.qti.hardware.display.config-V2-ndk.so"],
+    stem: "vendor.qti.hardware.display.config-V2-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_2a994562_vendor_lib64_camera_com_qti_eeprom_gt24p128c2csli_imx766_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.eeprom.gt24p128c2csli_imx766.so"],
+    stem: "com.qti.eeprom.gt24p128c2csli_imx766",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_efe8eab0_vendor_lib64_camera_com_qti_eeprom_irs2381c_polar_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.eeprom.irs2381c_polar.so"],
+    stem: "com.qti.eeprom.irs2381c_polar",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a24343a1_vendor_lib64_camera_com_qti_eeprom_truly_cmb433_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.eeprom.truly_cmb433.so"],
+    stem: "com.qti.eeprom.truly_cmb433",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a88b02f3_vendor_lib64_camera_com_qti_ois_bu63169gwz_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.ois.bu63169gwz.so"],
+    stem: "com.qti.ois.bu63169gwz",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_76e87d6c_vendor_lib64_camera_com_qti_ois_dw9784_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.ois.dw9784.so"],
+    stem: "com.qti.ois.dw9784",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_4412e4bf_vendor_lib64_camera_com_qti_sensor_imx362_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx362.so"],
+    stem: "com.qti.sensor.imx362",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_5be19399_vendor_lib64_camera_com_qti_sensor_imx363_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx363.so"],
+    stem: "com.qti.sensor.imx363",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b38deb77_vendor_lib64_camera_com_qti_sensor_imx376_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx376.so"],
+    stem: "com.qti.sensor.imx376",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_dafa7ffb_vendor_lib64_camera_com_qti_sensor_imx386_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx386.so"],
+    stem: "com.qti.sensor.imx386",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_479ad0bc_vendor_lib64_camera_com_qti_sensor_imx476_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx476.so"],
+    stem: "com.qti.sensor.imx476",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_27ac6bcd_vendor_lib64_camera_com_qti_sensor_imx481_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx481.so"],
+    stem: "com.qti.sensor.imx481",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_70d951b7_vendor_lib64_camera_com_qti_sensor_imx519_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx519.so"],
+    stem: "com.qti.sensor.imx519",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_ff9e25a4_vendor_lib64_camera_com_qti_sensor_imx563_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx563.so"],
+    stem: "com.qti.sensor.imx563",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_4a40114a_vendor_lib64_camera_com_qti_sensor_imx576_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx576.so"],
+    stem: "com.qti.sensor.imx576",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_94cb58d7_vendor_lib64_camera_com_qti_sensor_imx586_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx586.so"],
+    stem: "com.qti.sensor.imx586",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_960d4a89_vendor_lib64_camera_com_qti_sensor_imx588_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx588.so"],
+    stem: "com.qti.sensor.imx588",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_8d257ac6_vendor_lib64_camera_com_qti_sensor_imx686_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx686.so"],
+    stem: "com.qti.sensor.imx686",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_6cf974a1_vendor_lib64_camera_com_qti_sensor_imx688_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx688.so"],
+    stem: "com.qti.sensor.imx688",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_1fa311c0_vendor_lib64_camera_com_qti_sensor_imx766_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.imx766.so"],
+    stem: "com.qti.sensor.imx766",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d0cd5b79_vendor_lib64_camera_com_qti_sensor_kirby_lce_gc13a0_main_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.kirby_lce_gc13a0_main.so"],
+    stem: "com.qti.sensor.kirby_lce_gc13a0_main",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_fc94ff6c_vendor_lib64_camera_com_qti_sensor_kirby_lce_s5k4h7_front_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.kirby_lce_s5k4h7_front.so"],
+    stem: "com.qti.sensor.kirby_lce_s5k4h7_front",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_24ddefd3_vendor_lib64_camera_com_qti_sensor_kirby_lce_sc202cs_macro_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.kirby_lce_sc202cs_macro.so"],
+    stem: "com.qti.sensor.kirby_lce_sc202cs_macro",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_c06c5e34_vendor_lib64_camera_com_qti_sensor_kirby_txd_ov13b10_main_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.kirby_txd_ov13b10_main.so"],
+    stem: "com.qti.sensor.kirby_txd_ov13b10_main",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9a67f5b6_vendor_lib64_camera_com_qti_sensor_kirby_txd_sc820cs_front_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.kirby_txd_sc820cs_front.so"],
+    stem: "com.qti.sensor.kirby_txd_sc820cs_front",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_25e2849c_vendor_lib64_camera_com_qti_sensor_max7366_6dof_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.max7366_6dof.so"],
+    stem: "com.qti.sensor.max7366_6dof",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e0933a5f_vendor_lib64_camera_com_qti_sensor_max7366_eyetrack_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.max7366_eyetrack.so"],
+    stem: "com.qti.sensor.max7366_eyetrack",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_76e06869_vendor_lib64_camera_com_qti_sensor_max7366_ov6211_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.max7366_ov6211.so"],
+    stem: "com.qti.sensor.max7366_ov6211",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_25f0702a_vendor_lib64_camera_com_qti_sensor_max7366_ov9282_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.max7366_ov9282.so"],
+    stem: "com.qti.sensor.max7366_ov9282",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_c6c7e8f7_vendor_lib64_camera_com_qti_sensor_ov13855_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.ov13855.so"],
+    stem: "com.qti.sensor.ov13855",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b46b5449_vendor_lib64_camera_com_qti_sensor_ov64b40_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.ov64b40.so"],
+    stem: "com.qti.sensor.ov64b40",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_8dd098d3_vendor_lib64_camera_com_qti_sensor_ov7251_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.ov7251.so"],
+    stem: "com.qti.sensor.ov7251",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_5d6d2217_vendor_lib64_camera_com_qti_sensor_s5k2l7_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5k2l7.so"],
+    stem: "com.qti.sensor.s5k2l7",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d6329528_vendor_lib64_camera_com_qti_sensor_s5k2x5sp_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5k2x5sp.so"],
+    stem: "com.qti.sensor.s5k2x5sp",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_660d5c1a_vendor_lib64_camera_com_qti_sensor_s5k33dxx_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5k33dxx.so"],
+    stem: "com.qti.sensor.s5k33dxx",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_24c710aa_vendor_lib64_camera_com_qti_sensor_s5k3m5_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5k3m5.so"],
+    stem: "com.qti.sensor.s5k3m5",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_2afa5ccd_vendor_lib64_camera_com_qti_sensor_s5k3p9_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5k3p9.so"],
+    stem: "com.qti.sensor.s5k3p9",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9f0a0ac2_vendor_lib64_camera_com_qti_sensor_s5k4h7_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5k4h7.so"],
+    stem: "com.qti.sensor.s5k4h7",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_5b96583d_vendor_lib64_camera_com_qti_sensor_s5k5e9yu05_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5k5e9yu05.so"],
+    stem: "com.qti.sensor.s5k5e9yu05",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3f7b2008_vendor_lib64_camera_com_qti_sensor_s5k5e9yx04_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5k5e9yx04.so"],
+    stem: "com.qti.sensor.s5k5e9yx04",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_bbf110e6_vendor_lib64_camera_com_qti_sensor_s5khp1s_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5khp1s.so"],
+    stem: "com.qti.sensor.s5khp1s",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a6d53f16_vendor_lib64_camera_com_qti_sensor_s5kjd1sp_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/com.qti.sensor.s5kjd1sp.so"],
+    stem: "com.qti.sensor.s5kjd1sp",
+    relative_install_path: "camera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_be236e55_vendor_lib64_camera_components_com_qti_eisv2_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.eisv2.so"],
+    stem: "com.qti.eisv2",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_57f5e9bb_vendor_lib64_camera_components_com_qti_eisv3_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.eisv3.so"],
+    stem: "com.qti.eisv3",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_04189c05_vendor_lib64_camera_components_com_qti_hvx_addconstant_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.hvx.addconstant.so"],
+    stem: "com.qti.hvx.addconstant",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b5e14907_vendor_lib64_camera_components_com_qti_hvx_binning_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.hvx.binning.so"],
+    stem: "com.qti.hvx.binning",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9991d7d9_vendor_lib64_camera_components_com_qti_hwcfg_bps_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.hwcfg.bps.so"],
+    stem: "com.qti.hwcfg.bps",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b1f178b8_vendor_lib64_camera_components_com_qti_hwcfg_ife_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.hwcfg.ife.so"],
+    stem: "com.qti.hwcfg.ife",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_4a00d41d_vendor_lib64_camera_components_com_qti_hwcfg_ipe_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.hwcfg.ipe.so"],
+    stem: "com.qti.hwcfg.ipe",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_58ffbeb0_vendor_lib64_camera_components_com_qti_node_afbfusion_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.afbfusion.so"],
+    stem: "com.qti.node.afbfusion",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_582ba300_vendor_lib64_camera_components_com_qti_node_aon_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.aon.so"],
+    stem: "com.qti.node.aon",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_936e40b0_vendor_lib64_camera_components_com_qti_node_customhwnode_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.customhwnode.so"],
+    stem: "com.qti.node.customhwnode",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_f21bb4ef_vendor_lib64_camera_components_com_qti_node_depth_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.depth.so"],
+    stem: "com.qti.node.depth",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_03068659_vendor_lib64_camera_components_com_qti_node_depthprovider_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.depthprovider.so"],
+    stem: "com.qti.node.depthprovider",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_8b5d5219_vendor_lib64_camera_components_com_qti_node_dewarp_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.dewarp.so"],
+    stem: "com.qti.node.dewarp",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_aac78be4_vendor_lib64_camera_components_com_qti_node_dummydepth_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.dummydepth.so"],
+    stem: "com.qti.node.dummydepth",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_231d4d7c_vendor_lib64_camera_components_com_qti_node_dummyrtb_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.dummyrtb.so"],
+    stem: "com.qti.node.dummyrtb",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_8c36f930_vendor_lib64_camera_components_com_qti_node_dummysat_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.dummysat.so"],
+    stem: "com.qti.node.dummysat",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_fd757023_vendor_lib64_camera_components_com_qti_node_eisv2_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.eisv2.so"],
+    stem: "com.qti.node.eisv2",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_ac94737b_vendor_lib64_camera_components_com_qti_node_eisv3_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.eisv3.so"],
+    stem: "com.qti.node.eisv3",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_28d5859b_vendor_lib64_camera_components_com_qti_node_evadepth_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.evadepth.so"],
+    stem: "com.qti.node.evadepth",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_35de22e7_vendor_lib64_camera_components_com_qti_node_evs_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.evs.so"],
+    stem: "com.qti.node.evs",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_c9454e36_vendor_lib64_camera_components_com_qti_node_fcv_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.fcv.so"],
+    stem: "com.qti.node.fcv",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_70fc94e0_vendor_lib64_camera_components_com_qti_node_formatconversion_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.formatconversion.so"],
+    stem: "com.qti.node.formatconversion",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_7494812a_vendor_lib64_camera_components_com_qti_node_gme_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.gme.so"],
+    stem: "com.qti.node.gme",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b9bb7377_vendor_lib64_camera_components_com_qti_node_gpu_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.gpu.so"],
+    stem: "com.qti.node.gpu",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_fb6d4d7c_vendor_lib64_camera_components_com_qti_node_gyrornn_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.gyrornn.so"],
+    stem: "com.qti.node.gyrornn",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d600a957_vendor_lib64_camera_components_com_qti_node_hdr10pgen_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.hdr10pgen.so"],
+    stem: "com.qti.node.hdr10pgen",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_56f57b24_vendor_lib64_camera_components_com_qti_node_hdr10phist_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.hdr10phist.so"],
+    stem: "com.qti.node.hdr10phist",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_24d4b862_vendor_lib64_camera_components_com_qti_node_itofpreprocess_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.itofpreprocess.so"],
+    stem: "com.qti.node.itofpreprocess",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_bdf5d91c_vendor_lib64_camera_components_com_qti_node_lenovo_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.lenovo.so"],
+    stem: "com.qti.node.lenovo",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b366a082_vendor_lib64_camera_components_com_qti_node_memcpy_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.memcpy.so"],
+    stem: "com.qti.node.memcpy",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_518cc1d6_vendor_lib64_camera_components_com_qti_node_ml_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.ml.so"],
+    stem: "com.qti.node.ml",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_ea0d8917_vendor_lib64_camera_components_com_qti_node_mlinference_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.mlinference.so"],
+    stem: "com.qti.node.mlinference",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_638cb043_vendor_lib64_camera_components_com_qti_node_muxer_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.muxer.so"],
+    stem: "com.qti.node.muxer",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a30a93c4_vendor_lib64_camera_components_com_qti_node_remosaic_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.remosaic.so"],
+    stem: "com.qti.node.remosaic",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_dc9bc997_vendor_lib64_camera_components_com_qti_node_seg_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.seg.so"],
+    stem: "com.qti.node.seg",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_4ccc787b_vendor_lib64_camera_components_com_qti_node_stich_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.stich.so"],
+    stem: "com.qti.node.stich",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_794a26ee_vendor_lib64_camera_components_com_qti_node_superportraitvideo_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.superportraitvideo.so"],
+    stem: "com.qti.node.superportraitvideo",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e6bcb022_vendor_lib64_camera_components_com_qti_node_swaidenoiser_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swaidenoiser.so"],
+    stem: "com.qti.node.swaidenoiser",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_71f4969b_vendor_lib64_camera_components_com_qti_node_swbestats_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swbestats.so"],
+    stem: "com.qti.node.swbestats",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_ffb492fc_vendor_lib64_camera_components_com_qti_node_swcac_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swcac.so"],
+    stem: "com.qti.node.swcac",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_2f5cda07_vendor_lib64_camera_components_com_qti_node_swec_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swec.so"],
+    stem: "com.qti.node.swec",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_0f0f76d3_vendor_lib64_camera_components_com_qti_node_swfusion_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swfusion.so"],
+    stem: "com.qti.node.swfusion",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_5e11f046_vendor_lib64_camera_components_com_qti_node_swhme_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swhme.so"],
+    stem: "com.qti.node.swhme",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_11b71b1f_vendor_lib64_camera_components_com_qti_node_swlsc_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swlsc.so"],
+    stem: "com.qti.node.swlsc",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a9bb8d2e_vendor_lib64_camera_components_com_qti_node_swmctf_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swmctf.so"],
+    stem: "com.qti.node.swmctf",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_19d6e046_vendor_lib64_camera_components_com_qti_node_swpdpc_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swpdpc.so"],
+    stem: "com.qti.node.swpdpc",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3a221c87_vendor_lib64_camera_components_com_qti_node_swpreprocess_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swpreprocess.so"],
+    stem: "com.qti.node.swpreprocess",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3ed1b9a5_vendor_lib64_camera_components_com_qti_node_swregistration_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swregistration.so"],
+    stem: "com.qti.node.swregistration",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_917a5fc3_vendor_lib64_camera_components_com_qti_node_swvrt_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.node.swvrt.so"],
+    stem: "com.qti.node.swvrt",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e1cc30f1_vendor_lib64_camera_components_com_qti_stats_aec_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.aec.so"],
+    stem: "com.qti.stats.aec",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_6f3dcb1f_vendor_lib64_camera_components_com_qti_stats_aecwrapper_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.aecwrapper.so"],
+    stem: "com.qti.stats.aecwrapper",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_1436d40c_vendor_lib64_camera_components_com_qti_stats_aecxcore_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.aecxcore.so"],
+    stem: "com.qti.stats.aecxcore",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_be168938_vendor_lib64_camera_components_com_qti_stats_af_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.af.so"],
+    stem: "com.qti.stats.af",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b3d0b273_vendor_lib64_camera_components_com_qti_stats_afc_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.afc.so"],
+    stem: "com.qti.stats.afc",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b426a010_vendor_lib64_camera_components_com_qti_stats_afd_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.afd.so"],
+    stem: "com.qti.stats.afd",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_736b8c6b_vendor_lib64_camera_components_com_qti_stats_afwrapper_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.afwrapper.so"],
+    stem: "com.qti.stats.afwrapper",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9076909b_vendor_lib64_camera_components_com_qti_stats_asd_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.asd.so"],
+    stem: "com.qti.stats.asd",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_490eaab9_vendor_lib64_camera_components_com_qti_stats_awb_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.awb.so"],
+    stem: "com.qti.stats.awb",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_6a211043_vendor_lib64_camera_components_com_qti_stats_awbr_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.awbr.so"],
+    stem: "com.qti.stats.awbr",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_f7f80d86_vendor_lib64_camera_components_com_qti_stats_awbwrapper_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.awbwrapper.so"],
+    stem: "com.qti.stats.awbwrapper",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d4622bae_vendor_lib64_camera_components_com_qti_stats_cnndriver_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.cnndriver.so"],
+    stem: "com.qti.stats.cnndriver",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_cd0f7380_vendor_lib64_camera_components_com_qti_stats_haf_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.haf.so"],
+    stem: "com.qti.stats.haf",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_7f6a2c9d_vendor_lib64_camera_components_com_qti_stats_hafoverride_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.hafoverride.so"],
+    stem: "com.qti.stats.hafoverride",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3b71f399_vendor_lib64_camera_components_com_qti_stats_localhistogram_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.localhistogram.so"],
+    stem: "com.qti.stats.localhistogram",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_34b9bfbb_vendor_lib64_camera_components_com_qti_stats_pdlib_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.pdlib.so"],
+    stem: "com.qti.stats.pdlib",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_702c569b_vendor_lib64_camera_components_com_qti_stats_pdlibsony_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.pdlibsony.so"],
+    stem: "com.qti.stats.pdlibsony",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_0c0ff86f_vendor_lib64_camera_components_com_qti_stats_pdlibwrapper_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.pdlibwrapper.so"],
+    stem: "com.qti.stats.pdlibwrapper",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_8b2a732a_vendor_lib64_camera_components_com_qti_stats_roimixer_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.roimixer.so"],
+    stem: "com.qti.stats.roimixer",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_857b74f8_vendor_lib64_camera_components_com_qti_stats_roimixerlib_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.roimixerlib.so"],
+    stem: "com.qti.stats.roimixerlib",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_589d1f42_vendor_lib64_camera_components_com_qti_stats_statsgenerator_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.statsgenerator.so"],
+    stem: "com.qti.stats.statsgenerator",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e651bb81_vendor_lib64_camera_components_com_qti_stats_tracker_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qti.stats.tracker.so"],
+    stem: "com.qti.stats.tracker",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d0554809_vendor_lib64_camera_components_com_qtistatic_stats_aec_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qtistatic.stats.aec.so"],
+    stem: "com.qtistatic.stats.aec",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d3f0bf5b_vendor_lib64_camera_components_com_qtistatic_stats_af_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qtistatic.stats.af.so"],
+    stem: "com.qtistatic.stats.af",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_98e0b2c3_vendor_lib64_camera_components_com_qtistatic_stats_awb_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qtistatic.stats.awb.so"],
+    stem: "com.qtistatic.stats.awb",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_81b29f6c_vendor_lib64_camera_components_com_qtistatic_stats_pdlib_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/com.qtistatic.stats.pdlib.so"],
+    stem: "com.qtistatic.stats.pdlib",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_acb21c33_vendor_lib64_camera_components_libcamxevainterface_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/libcamxevainterface.so"],
+    stem: "libcamxevainterface",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_5a680c79_vendor_lib64_camera_components_libdepthmapwrapper_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/libdepthmapwrapper.so"],
+    stem: "libdepthmapwrapper",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_25ccfd7f_vendor_lib64_camera_components_libdepthmapwrapper_itof_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/libdepthmapwrapper_itof.so"],
+    stem: "libdepthmapwrapper_itof",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_426d7b36_vendor_lib64_camera_components_libdepthmapwrapper_secure_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camera/components/libdepthmapwrapper_secure.so"],
+    stem: "libdepthmapwrapper_secure",
+    relative_install_path: "camera/components",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_1fc4414d_vendor_lib64_camx_device_impl_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camx.device-impl.so"],
+    stem: "camx.device-impl",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a4e43897_vendor_lib64_camx_provider_impl_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/camx.provider-impl.so"],
+    stem: "camx.provider-impl",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e77ac4be_vendor_lib64_com_qti_camx_chiiqutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.camx.chiiqutils.so"],
+    stem: "com.qti.camx.chiiqutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3b9b0665_vendor_lib64_com_qti_chiusecaseselector_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.chiusecaseselector.so"],
+    stem: "com.qti.chiusecaseselector",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_afbrckt_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.afbrckt.so"],
+    stem: "com.qti.feature2.afbrckt",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_anchorsync_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.anchorsync.so"],
+    stem: "com.qti.feature2.anchorsync",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_demux_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.demux.so"],
+    stem: "com.qti.feature2.demux",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_derivedoffline_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.derivedoffline.so"],
+    stem: "com.qti.feature2.derivedoffline",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_fusion_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.fusion.so"],
+    stem: "com.qti.feature2.fusion",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_be11ac8e_vendor_lib64_com_qti_feature2_generic_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.generic.so"],
+    stem: "com.qti.feature2.generic",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_gs_sm8650_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.gs.sm8650.so"],
+    stem: "com.qti.feature2.gs.sm8650",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_hdr_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.hdr.so"],
+    stem: "com.qti.feature2.hdr",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_mcreprocrt_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.mcreprocrt.so"],
+    stem: "com.qti.feature2.mcreprocrt",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_memcpy_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.memcpy.so"],
+    stem: "com.qti.feature2.memcpy",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_metadataserializer_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.metadataserializer.so"],
+    stem: "com.qti.feature2.metadataserializer",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_mfsr_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.mfsr.so"],
+    stem: "com.qti.feature2.mfsr",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_ml_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.ml.so"],
+    stem: "com.qti.feature2.ml",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_mux_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.mux.so"],
+    stem: "com.qti.feature2.mux",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_qcfa_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.qcfa.so"],
+    stem: "com.qti.feature2.qcfa",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_rawhdr_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.rawhdr.so"],
+    stem: "com.qti.feature2.rawhdr",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_realtimeserializer_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.realtimeserializer.so"],
+    stem: "com.qti.feature2.realtimeserializer",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_rt_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.rt.so"],
+    stem: "com.qti.feature2.rt",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_rtmcx_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.rtmcx.so"],
+    stem: "com.qti.feature2.rtmcx",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_serializer_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.serializer.so"],
+    stem: "com.qti.feature2.serializer",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_statsregeneration_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.statsregeneration.so"],
+    stem: "com.qti.feature2.statsregeneration",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_stub_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.stub.so"],
+    stem: "com.qti.feature2.stub",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_feature2_swmf_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.feature2.swmf.so"],
+    stem: "com.qti.feature2.swmf",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qualcomm_mcx_distortionmapper_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qualcomm.mcx.distortionmapper.so"],
+    stem: "com.qualcomm.mcx.distortionmapper",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qualcomm_mcx_linearmapper_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qualcomm.mcx.linearmapper.so"],
+    stem: "com.qualcomm.mcx.linearmapper",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qualcomm_mcx_nonlinearmapper_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qualcomm.mcx.nonlinearmapper.so"],
+    stem: "com.qualcomm.mcx.nonlinearmapper",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qualcomm_mcx_policy_mfl_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qualcomm.mcx.policy.mfl.so"],
+    stem: "com.qualcomm.mcx.policy.mfl",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_187e4960_vendor_lib64_com_qti_qseeaon_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.qseeaon.so"],
+    stem: "com.qti.qseeaon",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3295950f_vendor_lib64_com_qti_qseeutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.qseeutils.so"],
+    stem: "com.qti.qseeutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_f31edff9_vendor_lib64_com_qti_stats_common_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.stats.common.so"],
+    stem: "com.qti.stats.common",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_6fad5ac7_vendor_lib64_hw_camera_qcom_sm8650_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/hw/camera.qcom.sm8650.so"],
+    stem: "camera.qcom.sm8650",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_743133a4_vendor_lib64_hw_camera_qcom_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/hw/camera.qcom.so"],
+    stem: "camera.qcom",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_23d52af3_vendor_lib64_hw_com_qti_chi_offline_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/hw/com.qti.chi.offline.so"],
+    stem: "com.qti.chi.offline",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a2b35941_vendor_lib64_hw_com_qti_chi_override_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/hw/com.qti.chi.override.so"],
+    stem: "com.qti.chi.override",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3c3e107f_vendor_lib64_libarcsoft_qnnhtp_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libarcsoft_qnnhtp.so"],
+    stem: "libarcsoft_qnnhtp",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_036be236_vendor_lib64_libarcsoft_video_superportrait_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libarcsoft_video_superportrait.so"],
+    stem: "libarcsoft_video_superportrait",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_defaults {
+    name: "tb321fu_camera_nsp_64_prebuilt_defaults",
+    owner: "lenovo",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libbitmlengine_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libbitmlengine.so"],
+    stem: "libbitmlengine",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspdependency_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspdependency.so"],
+    stem: "libnspdependency",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspdescriptorhandler_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspdescriptorhandler.so"],
+    stem: "libnspdescriptorhandler",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspdiag_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspdiag.so"],
+    stem: "libnspdiag",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspextensionloader_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspextensionloader.so"],
+    stem: "libnspextensionloader",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspframework_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspframework.so"],
+    stem: "libnspframework",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspframeworkcore_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspframeworkcore.so"],
+    stem: "libnspframeworkcore",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspframeworkcoreutility_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspframeworkcoreutility.so"],
+    stem: "libnspframeworkcoreutility",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspgraphing_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspgraphing.so"],
+    stem: "libnspgraphing",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspipc_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspipc.so"],
+    stem: "libnspipc",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnsposal_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnsposal.so"],
+    stem: "libnsposal",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspresource_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspresource.so"],
+    stem: "libnspresource",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspscheduler_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspscheduler.so"],
+    stem: "libnspscheduler",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnspsession_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnspsession.so"],
+    stem: "libnspsession",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libnsptransaction_so",
+    defaults: ["tb321fu_camera_nsp_64_prebuilt_defaults"],
+    srcs: ["vendor/lib64/libnsptransaction.so"],
+    stem: "libnsptransaction",
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_2ff2664a_vendor_lib64_libbitmlenginev2_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libbitmlenginev2.so"],
+    stem: "libbitmlenginev2",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_rfs_dsp_libbitml_nsp_73nb_skel_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/rfs/dsp/libbitml_nsp_73nb_skel.so"],
+    stem: "libbitml_nsp_73nb_skel",
+    relative_install_path: "rfs/dsp",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_rfs_dsp_libbitml_nsp_75na_skel_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/rfs/dsp/libbitml_nsp_75na_skel.so"],
+    stem: "libbitml_nsp_75na_skel",
+    relative_install_path: "rfs/dsp",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+prebuilt_rfsa {
+    name: "tb321fu_camera_rfsa_adsp_libbitml_nsp_skel_so",
+    owner: "lenovo",
+    src: "vendor/lib/rfsa/adsp/libbitml_nsp_skel.so",
+    filename_from_src: true,
+    relative_install_path: "adsp",
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_libqsegnet_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqsegnet.so"],
+    stem: "libqsegnet",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_rfs_dsp_libqsegnetengine_dsp_skel_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/rfs/dsp/libqsegnetengine_dsp_skel.so"],
+    stem: "libqsegnetengine_dsp_skel",
+    relative_install_path: "rfs/dsp",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_rfs_dsp_libevadsp_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/rfs/dsp/libevadsp.so"],
+    stem: "libevadsp",
+    relative_install_path: "rfs/dsp",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib64_rfs_dsp_libnsp_ipc_cdsp_skel_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/rfs/dsp/libnsp_ipc_cdsp_skel.so"],
+    stem: "libnsp_ipc_cdsp_skel",
+    relative_install_path: "rfs/dsp",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_86b8f996_vendor_lib64_libcamerapostproc_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamerapostproc.so"],
+    stem: "libcamerapostproc",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d28aae73_vendor_lib64_libcamxcommonutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxcommonutils.so"],
+    stem: "libcamxcommonutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_99065d9e_vendor_lib64_libcamxexternalformatutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxexternalformatutils.so"],
+    stem: "libcamxexternalformatutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_6ab69352_vendor_lib64_libcamxfdengine_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxfdengine.so"],
+    stem: "libcamxfdengine",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_32350f0c_vendor_lib64_libcamxhwnodecontext_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxhwnodecontext.so"],
+    stem: "libcamxhwnodecontext",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_fa5ad5dd_vendor_lib64_libcamxifestriping_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxifestriping.so"],
+    stem: "libcamxifestriping",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_libipebpsstriping_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libipebpsstriping.so"],
+    stem: "libipebpsstriping",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_libipebpsstriping170_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libipebpsstriping170.so"],
+    stem: "libipebpsstriping170",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_libipebpsstriping480_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libipebpsstriping480.so"],
+    stem: "libipebpsstriping480",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_libopestriping_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libopestriping.so"],
+    stem: "libopestriping",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_libtfestriping_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libtfestriping.so"],
+    stem: "libtfestriping",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_dc158ab5_vendor_lib64_libcamximageformatutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamximageformatutils.so"],
+    stem: "libcamximageformatutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_754a5d07_vendor_lib64_libcamxncsdatafactory_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxncsdatafactory.so"],
+    stem: "libcamxncsdatafactory",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_80def147_vendor_lib64_libcamxqsatalgo_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxqsatalgo.so"],
+    stem: "libcamxqsatalgo",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d02a30b0_vendor_lib64_libcamxsettingsmanager_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxsettingsmanager.so"],
+    stem: "libcamxsettingsmanager",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_com_qti_settings_sm8650_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/com.qti.settings.sm8650.so"],
+    stem: "com.qti.settings.sm8650",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e3ac739a_vendor_lib64_libcamxstatscore_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxstatscore.so"],
+    stem: "libcamxstatscore",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9e2229f6_vendor_lib64_libcamxswispiqmodule_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxswispiqmodule.so"],
+    stem: "libcamxswispiqmodule",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d076908e_vendor_lib64_libcamxswprocessalgo_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxswprocessalgo.so"],
+    stem: "libcamxswprocessalgo",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_326a1e3e_vendor_lib64_libcamxtintlessalgo_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcamxtintlessalgo.so"],
+    stem: "libcamxtintlessalgo",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_28ac2aef_vendor_lib64_libcdsprpc_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcdsprpc.so"],
+    stem: "libcdsprpc",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_632aa8f1_vendor_lib64_libchifeature2_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libchifeature2.so"],
+    stem: "libchifeature2",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3afc1e70_vendor_lib64_libchilog_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libchilog.so"],
+    stem: "libchilog",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e1826859_vendor_lib64_libcom_qti_chinodeutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcom.qti.chinodeutils.so"],
+    stem: "libcom.qti.chinodeutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9172c52b_vendor_lib64_libcommonchiutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcommonchiutils.so"],
+    stem: "libcommonchiutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a965539e_vendor_lib64_libcv_common_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcv_common.so"],
+    stem: "libcv_common",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_76ebbbe9_vendor_lib64_libdepthcomputation_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libdepthcomputation.so"],
+    stem: "libdepthcomputation",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_a74e63a4_vendor_lib64_libdolbyottcameracontrol_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libdolbyottcameracontrol.so"],
+    stem: "libdolbyottcameracontrol",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_be564d2b_vendor_lib64_libeva_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libeva.so"],
+    stem: "libeva",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_libeva_util_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libeva_util.so"],
+    stem: "libeva_util",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_libPeripheralStateUtils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libPeripheralStateUtils.so"],
+    stem: "libPeripheralStateUtils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9d9900e5_vendor_lib64_libfastcvdsp_stub_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libfastcvdsp_stub.so"],
+    stem: "libfastcvdsp_stub",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e45f5599_vendor_lib64_libfastcvopt_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libfastcvopt.so"],
+    stem: "libfastcvopt",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_247e26f4_vendor_lib64_libhdr10plus_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libhdr10plus.so"],
+    stem: "libhdr10plus",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_3756ca18_vendor_lib64_libisphwsetting_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libisphwsetting.so"],
+    stem: "libisphwsetting",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_ea1bd15e_vendor_lib64_libmmcamera_bestats_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libmmcamera_bestats.so"],
+    stem: "libmmcamera_bestats",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_27d180bd_vendor_lib64_libmmcamera_cac_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libmmcamera_cac.so"],
+    stem: "libmmcamera_cac",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e64a7879_vendor_lib64_libmmcamera_lscv35_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libmmcamera_lscv35.so"],
+    stem: "libmmcamera_lscv35",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_d66bf7e9_vendor_lib64_libmmcamera_mfnr_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libmmcamera_mfnr.so"],
+    stem: "libmmcamera_mfnr",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_63884fa0_vendor_lib64_libmmcamera_mfnr_t4_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libmmcamera_mfnr_t4.so"],
+    stem: "libmmcamera_mfnr_t4",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_b9fe410d_vendor_lib64_libmmcamera_pdpc_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libmmcamera_pdpc.so"],
+    stem: "libmmcamera_pdpc",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_14bb9ad4_vendor_lib64_libmpbase_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libmpbase.so"],
+    stem: "libmpbase",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_daa7f424_vendor_lib64_libopencv_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libopencv.so"],
+    stem: "libopencv",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_7a3feb5f_vendor_lib64_libopencv3a_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libopencv3a.so"],
+    stem: "libopencv3a",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_7c6a3d99_vendor_lib64_libos_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libos.so"],
+    stem: "libos",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_97dd29f6_vendor_lib64_libpandora_algorithm_camera_algorithmsdev_1_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libpandora.algorithm.camera.AlgorithmsDev.1.so"],
+    stem: "libpandora.algorithm.camera.AlgorithmsDev.1",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_eefe4347_vendor_lib64_libpandora_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libpandora.so"],
+    stem: "libpandora",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_608a78ec_vendor_lib64_libqshcamera_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqshcamera.so"],
+    stem: "libqshcamera",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_5d0d6340_vendor_lib64_libqvrcamera_client_qti_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqvrcamera_client.qti.so"],
+    stem: "libqvrcamera_client.qti",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_4f7967c8_vendor_lib64_libqvrcameraplayback_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqvrcameraplayback.so"],
+    stem: "libqvrcameraplayback",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_7729e161_vendor_lib64_libqvrservice_client_qti_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqvrservice_client.qti.so"],
+    stem: "libqvrservice_client.qti",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9b97963f_vendor_lib64_libscvecommon_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libscveCommon.so"],
+    stem: "libscveCommon",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e592bf69_vendor_lib64_libscvecommon_stub_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libscveCommon_stub.so"],
+    stem: "libscveCommon_stub",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_75045c68_vendor_lib64_libscveobjectsegmentation_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libscveObjectSegmentation.so"],
+    stem: "libscveObjectSegmentation",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_e39d2c7e_vendor_lib64_libscveobjecttracker_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libscveObjectTracker.so"],
+    stem: "libscveObjectTracker",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_7f37a7ee_vendor_lib64_libsns_direct_channel_stub_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libsns_direct_channel_stub.so"],
+    stem: "libsns_direct_channel_stub",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_5c205293_vendor_lib64_libsnsapi_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libsnsapi.so"],
+    stem: "libsnsapi",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_5d4917c6_vendor_lib64_libspectre_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libspectre.so"],
+    stem: "libspectre",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_1f0369d4_vendor_lib64_libsynx_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libsynx.so"],
+    stem: "libsynx",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_libthermalclient_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libthermalclient.so"],
+    stem: "libthermalclient",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_4e61629f_vendor_lib64_libthreadutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libthreadutils.so"],
+    stem: "libthreadutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9b44ae74_vendor_lib64_vendor_qti_hardware_camera_aon_service_impl_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.qti.hardware.camera.aon-service-impl.so"],
+    stem: "vendor.qti.hardware.camera.aon-service-impl",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_397823db_vendor_lib64_vendor_qti_hardware_camera_offlinecamera_service_impl_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.qti.hardware.camera.offlinecamera-service-impl.so"],
+    stem: "vendor.qti.hardware.camera.offlinecamera-service-impl",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_9a1ecacc_vendor_lib64_vendor_qti_hardware_camera_postproc_1_0_service_impl_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so"],
+    stem: "vendor.qti.hardware.camera.postproc@1.0-service-impl",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_vendor_qti_hardware_perf2_V1_ndk_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so"],
+    stem: "vendor.qti.hardware.perf2-V1-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_libqti_perfd_client_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqti-perfd-client.so"],
+    stem: "libqti-perfd-client",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_camera_lib_c87d6a5f_vendor_lib64_vendor_qti_hardware_dsp_1_0_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.qti.hardware.dsp@1.0.so"],
+    stem: "vendor.qti.hardware.dsp@1.0",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+
+
+prebuilt_etc {
+    name: "tb321fu_android_hardware_drm_service_manifest",
+    owner: "lenovo",
+    src: "vendor/etc/vintf/manifest/android.hardware.drm-service.xml",
+    filename: "android.hardware.drm-service.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_dolby_dms_service_manifest",
+    owner: "lenovo",
+    src: "vendor/etc/vintf/manifest/dms-service.xml",
+    filename: "dms-service.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_dolby_dvs_aidl_service_manifest",
+    owner: "lenovo",
+    src: "vendor/etc/vintf/manifest/dvs-aidl-service.xml",
+    filename: "dvs-aidl-service.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_dolby_media_c2_manifest",
+    owner: "lenovo",
+    src: "vendor/etc/vintf/manifest/vendor.dolby.media.c2@1.0-service.xml",
+    filename: "vendor.dolby.media.c2@1.0-service.xml",
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+// ELF vendor prebuilts converted from PRODUCT_COPY_FILES for Android 16 builds.
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libclstc_tm_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libclstc_tm.so"],
+    stem: "libclstc_tm",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libclstc_algorithm_adapter_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libclstc_algorithm_adapter.so"],
+    stem: "libclstc_algorithm_adapter",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libclstc_gcp_adapter_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libclstc_gcp_adapter.so"],
+    stem: "libclstc_gcp_adapter",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libloc_base_util_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libloc_base_util.so"],
+    stem: "libloc_base_util",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_liboemcrypto_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/liboemcrypto.so"],
+    stem: "liboemcrypto",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libcpion_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcpion.so"],
+    stem: "libcpion",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libtrustedapploader_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libtrustedapploader.so"],
+    stem: "libtrustedapploader",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libsdsprpc_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libsdsprpc.so"],
+    stem: "libsdsprpc",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libqrtrclient_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqrtrclient.so"],
+    stem: "libqrtrclient",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libsdmextension_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libsdmextension.so"],
+    stem: "libsdmextension",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libsdm_colormgr_algo_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libsdm-colormgr-algo.so"],
+    stem: "libsdm-colormgr-algo",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libqseed3_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqseed3.so"],
+    stem: "libqseed3",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libgame_enhance_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libgame_enhance.so"],
+    stem: "libgame_enhance",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libintervmipc_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libintervmipc.so"],
+    stem: "libintervmipc",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libvmfilexfer_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libvmfilexfer.so"],
+    stem: "libvmfilexfer",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libtestutils_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libtestutils.so"],
+    stem: "libtestutils",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_prebuilt_vendor_bin_hw_vendor_dolby_media_c2_1_0_service",
+    owner: "lenovo",
+    srcs: ["vendor/bin/hw/vendor.dolby.media.c2@1.0-service"],
+    stem: "vendor.dolby.media.c2@1.0-service",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_prebuilt_vendor_bin_hw_vendor_dolby_media_c2_1_0_service_vision",
+    owner: "lenovo",
+    srcs: ["vendor/bin/hw/vendor.dolby.media.c2@1.0-service-vision"],
+    stem: "vendor.dolby.media.c2@1.0-service-vision",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_prebuilt_vendor_bin_hw_vendor_dolby_dms_service",
+    owner: "lenovo",
+    srcs: ["vendor/bin/hw/vendor.dolby.dms.service"],
+    stem: "vendor.dolby.dms.service",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_prebuilt_vendor_bin_hw_dvs_aidl_service",
+    owner: "lenovo",
+    srcs: ["vendor/bin/hw/dvs-aidl-service"],
+    stem: "dvs-aidl-service",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_c2_dolby_client_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/c2.dolby.client.so"],
+    stem: "c2.dolby.client",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_c2_dolby_hevc_dec_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/c2.dolby.hevc.dec.so"],
+    stem: "c2.dolby.hevc.dec",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_c2_dolby_hevc_sec_dec_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/c2.dolby.hevc.sec.dec.so"],
+    stem: "c2.dolby.hevc.sec.dec",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_c2_dolby_store_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/c2.dolby.store.so"],
+    stem: "c2.dolby.store",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libcodec2_store_dolby_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcodec2_store_dolby.so"],
+    stem: "libcodec2_store_dolby",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libcodec2_soft_ac4dec_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcodec2_soft_ac4dec.so"],
+    stem: "libcodec2_soft_ac4dec",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libcodec2_soft_ddpdec_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libcodec2_soft_ddpdec.so"],
+    stem: "libcodec2_soft_ddpdec",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libdeccfg_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libdeccfg.so"],
+    stem: "libdeccfg",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libdapparamstorage_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libdapparamstorage.so"],
+    stem: "libdapparamstorage",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libdlbdsservice_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libdlbdsservice.so"],
+    stem: "libdlbdsservice",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libdmshal_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libdmshal.so"],
+    stem: "libdmshal",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libdolbydecoderprocessor_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libdolbydecoderprocessor.so"],
+    stem: "libdolbydecoderprocessor",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libdolbyeglcore_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libdolbyeglcore.so"],
+    stem: "libdolbyeglcore",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_vendor_dolby_dms_V1_ndk_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.dolby.dms-V1-ndk.so"],
+    stem: "vendor.dolby.dms-V1-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_vendor_dolby_dvs_V1_ndk_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.dolby.dvs-V1-ndk.so"],
+    stem: "vendor.dolby.dvs-V1-ndk",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_vendor_dolby_hardware_dms_2_0_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.dolby.hardware.dms@2.0.so"],
+    stem: "vendor.dolby.hardware.dms@2.0",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+prebuilt_etc {
+    name: "tb321fu_prebuilt_vendor_firmware_gen70900_zap_mbn",
+    owner: "lenovo",
+    src: "vendor/firmware/gen70900_zap.mbn",
+    filename: "gen70900_zap.mbn",
+    sub_dir: "firmware",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_prebuilt_vendor_firmware_gen71100_zap_mbn",
+    owner: "lenovo",
+    src: "vendor/firmware/gen71100_zap.mbn",
+    filename: "gen71100_zap.mbn",
+    sub_dir: "firmware",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "tb321fu_prebuilt_vendor_firmware_vpu33_4v_mbn",
+    owner: "lenovo",
+    src: "vendor/firmware/vpu33_4v.mbn",
+    filename: "vpu33_4v.mbn",
+    sub_dir: "firmware",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_prebuilt_vendor_bin_hw_vendor_qti_hardware_perf2_hal_service",
+    owner: "lenovo",
+    srcs: ["vendor/bin/hw/vendor.qti.hardware.perf2-hal-service"],
+    stem: "vendor.qti.hardware.perf2-hal-service",
+    relative_install_path: "hw",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libq_perflog_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libq-perflog.so"],
+    stem: "libq-perflog",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libqti_util_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqti-util.so"],
+    stem: "libqti-util",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libperfconfig_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libperfconfig.so"],
+    stem: "libperfconfig",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libperfgluelayer_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libperfgluelayer.so"],
+    stem: "libperfgluelayer",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_binary {
+    name: "tb321fu_prebuilt_vendor_bin_thermal_engine_v2",
+    owner: "lenovo",
+    srcs: ["vendor/bin/thermal-engine-v2"],
+    stem: "thermal-engine-v2",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_liblmthermallistner_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/liblmthermallistner.so"],
+    stem: "liblmthermallistner",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}

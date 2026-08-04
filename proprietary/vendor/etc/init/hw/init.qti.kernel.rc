@@ -29,19 +29,13 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #=============================================================================
-import /vendor/etc/init/hw/init.qti.kernel.test.rc
-
-on early-init && property:ro.vendor.qti.load_dlkm.service=native
-    start load_dlkm
-
-on early-init && property:ro.vendor.qti.load_dlkm.service=""
-    exec_start gki.modprobe
-    start vendor.modprobe
-
 on early-init
     # Set the console loglevel to < KERN_WARN
     # Set the default message loglevel to KERN_INFO
     write /proc/sys/kernel/printk "4 6 1 7"
+
+    exec_start gki.modprobe
+    start vendor.modprobe
 
     # Mount tracefs in /sys/kernel/tracing as CONFIG_DEBUG_FS might be
     # disabled and /sys/kernel/debug/tracing might not be available
@@ -57,47 +51,9 @@ on early-init
 
 on init
     start vendor-early_eth
-    start memory-early-boot
-
-on property:init.svc.adbd=running
-    setprop vendor.gatekeeper.is_security_level_spu 0
 
 on post-fs
     wait_for_prop vendor.all.modules.ready 1
-
-    wait /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix}
-    mount vfat /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /vendor/firmware_mnt ro shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0
-
-    mkdir /mnt/vendor/qmcs 0770 system system
-    wait /dev/block/bootdevice/by-name/qmcs
-    mount vfat /dev/block/bootdevice/by-name/qmcs /mnt/vendor/qmcs noatime nosuid nodev context=u:object_r:vendor_qmcs_file:s0
-
-    mkdir /mnt/vendor/spunvm 0770 system system
-    wait /dev/block/bootdevice/by-name/spunvm
-    mount vfat /dev/block/bootdevice/by-name/spunvm /mnt/vendor/spunvm noatime nosuid nodev context=u:object_r:vendor_spunvm_file:s0
-
-    mkdir /mnt/vendor/persist 0771 root system
-    wait /dev/block/bootdevice/by-name/persist
-    mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist noatime nosuid nodev barrier=1
-    mkdir /mnt/vendor/persist/kmlog 0770 system drmrpc
-    restorecon_recursive /mnt/vendor/persist/kmlog
-    chown system drmrpc /mnt/vendor/persist/kmlog
-    chmod 0770 /mnt/vendor/persist/kmlog
-    write /dev/tb321fu_kmtrace.log ""
-    restorecon /dev/tb321fu_kmtrace.log
-    chown system shell /dev/tb321fu_kmtrace.log
-    chmod 0664 /dev/tb321fu_kmtrace.log
-    write /dev/tb321fu_qseecomd_trace.log ""
-    restorecon /dev/tb321fu_qseecomd_trace.log
-    chown root shell /dev/tb321fu_qseecomd_trace.log
-    chmod 0664 /dev/tb321fu_qseecomd_trace.log
-
-    start vendor.qseecomd
-    start secureprocessor-1-0
-    start spu_service
-    start spuservice
-    exec -- /system/bin/sleep 3
-    start vendor.keymint-qti
 
     # Create cgroup mount point for memory
     mkdir /sys/fs/cgroup/memory/bg 0750 root system
@@ -190,20 +146,6 @@ service kernel-post-boot /vendor/bin/sh /vendor/bin/init.kernel.post_boot.sh
     disabled
     oneshot
 
-service memory-post-boot /vendor/bin/sh /vendor/bin/init.kernel.post_boot-memory.sh
-    class core
-    user root
-    group root
-    disabled
-    oneshot
-
-service memory-early-boot /vendor/bin/sh /vendor/bin/init.kernel.early_boot-memory.sh
-    class core
-    user root
-    group root
-    disabled
-    oneshot
-
 on property:sys.boot_completed=1
     write /dev/kmsg "Boot completed "
     #Reset read ahead for dm-0, dm-1 and dm-2 to 512kb
@@ -213,10 +155,6 @@ on property:sys.boot_completed=1
     write /proc/sys/vm/page-cluster 0
     start kernel-boot
     start kernel-post-boot
-    start memory-post-boot
-
-on property:vendor.pasr.enabled=false
-    stop pasr-hal
 
 on charger
     start kernel-post-boot

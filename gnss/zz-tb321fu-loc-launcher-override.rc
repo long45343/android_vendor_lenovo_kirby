@@ -1,0 +1,9 @@
+# Keep loc_launcher auto-started for GNSS bring-up, but oneshot while the
+# production persistence boundary is still under validation.
+
+service loc_launcher /vendor/bin/loc_launcher
+    override
+    class late_start
+    oneshot
+    user gps
+    group gps

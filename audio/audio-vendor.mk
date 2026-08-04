@@ -25,9 +25,9 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.pal@1.0-impl
 
 PRODUCT_COPY_FILES += \
-    vendor/lenovo/TB321FU/proprietary/vendor/etc/card-defs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/card-defs.xml \
-    vendor/lenovo/TB321FU/proprietary/vendor/etc/Hapticsconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/Hapticsconfig.xml \
-    vendor/lenovo/TB321FU/proprietary/vendor/etc/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml \
-    vendor/lenovo/TB321FU/proprietary/vendor/firmware/aw882xx_acf.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aw882xx_acf.bin
+    vendor/lenovo/kirby/proprietary/vendor/etc/card-defs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/card-defs.xml \
+    vendor/lenovo/kirby/proprietary/vendor/etc/Hapticsconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/Hapticsconfig.xml \
+    vendor/lenovo/kirby/proprietary/vendor/etc/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/aw882xx_acf.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aw882xx_acf.bin
 
-PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,vendor/lenovo/TB321FU/proprietary/vendor/etc/acdbdata,$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata)
+PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,vendor/lenovo/kirby/proprietary/vendor/etc/acdbdata,$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata)
