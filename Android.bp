@@ -3594,6 +3594,22 @@ cc_prebuilt_library_shared {
     check_elf_files: false,
 }
 
+// The source libvmmem build omits MEM_BUF_IOC_EXCLUSIVE_OWNER with the
+// source-GKI header set and consequently returns -ENOTTY for every ownership
+// query. Widevine L1 treats that as a secure-buffer failure. Keep the exact
+// TB321FU Stock implementation that was used by the accepted protected-video
+// runtime and let it own vendor/lib64/libvmmem.so.
+cc_prebuilt_library_shared {
+    name: "libvmmem",
+    owner: "lenovo",
+    srcs: ["proprietary/vendor/lib64/libvmmem.so"],
+    strip: { none: true },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+    check_elf_files: false,
+}
+
 cc_prebuilt_library_shared {
     name: "tb321fu_stock_libdrmutils",
     owner: "lenovo",

@@ -234,6 +234,7 @@ PRODUCT_PACKAGES += \
     libfilefinder \
     tb321fu_stock_libdrm \
     tb321fu_stock_libdrmutils \
+    libvmmem \
     tb321fu_stock_vendor_qti_display_mapper_2_0 \
     tb321fu_stock_vendor_qti_display_mapper_3_0 \
     tb321fu_stock_vendor_qti_display_mapper_4_0 \
