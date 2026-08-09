@@ -18,6 +18,9 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/kirby/proprietary/vendor/etc/audio/sku_pineapple/mixer_paths_pineapple_qrd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_pineapple/mixer_paths_pineapple_qrd.xml \
     vendor/lenovo/kirby/proprietary/vendor/etc/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     vendor/lenovo/kirby/proprietary/vendor/etc/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
+    vendor/lenovo/kirby/proprietary/vendor/bin/init.kernel.post_boot.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.kernel.post_boot.sh \
+    vendor/lenovo/kirby/proprietary/vendor/bin/init.kernel.post_boot-pineapple.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.kernel.post_boot-pineapple.sh \
+    vendor/lenovo/kirby/proprietary/vendor/bin/init.kernel.post_boot-pineapple_default_2_3_2_1.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.kernel.post_boot-pineapple_default_2_3_2_1.sh \
     vendor/lenovo/kirby/proprietary/vendor/etc/init/hw/init.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qcom.rc \
     vendor/lenovo/kirby/proprietary/vendor/etc/init/hw/init.qti.kernel.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qti.kernel.rc \
     vendor/lenovo/kirby/proprietary/vendor/etc/init/hw/init.qti.ufs.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qti.ufs.rc \
