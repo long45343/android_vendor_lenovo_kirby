@@ -3564,6 +3564,8 @@ cc_prebuilt_binary {
     srcs: ["vendor/bin/hw/vendor.qti.hardware.perf2-hal-service"],
     stem: "vendor.qti.hardware.perf2-hal-service",
     relative_install_path: "hw",
+    init_rc: ["vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc"],
+    vintf_fragments: ["vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml"],
     strip: { none: true },
     compile_multilib: "64",
     soc_specific: true,
@@ -3582,10 +3584,43 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libperfioctl_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libperfioctl.so"],
+    stem: "libperfioctl",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
     name: "tb321fu_prebuilt_vendor_lib64_libqti_util_so",
     owner: "lenovo",
     srcs: ["vendor/lib64/libqti-util.so"],
     stem: "libqti-util",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libqti_perfd_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqti-perfd.so"],
+    stem: "libqti-perfd",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_libqti_qesdk_secure_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/libqti-qesdk-secure.so"],
+    stem: "libqti-qesdk-secure",
     strip: { none: true },
     compile_multilib: "64",
     soc_specific: true,
@@ -3608,6 +3643,17 @@ cc_prebuilt_library_shared {
     owner: "lenovo",
     srcs: ["vendor/lib64/libperfgluelayer.so"],
     stem: "libperfgluelayer",
+    strip: { none: true },
+    compile_multilib: "64",
+    soc_specific: true,
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "tb321fu_prebuilt_vendor_lib64_vendor_qti_memory_pasrmanager_V1_ndk_so",
+    owner: "lenovo",
+    srcs: ["vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so"],
+    stem: "vendor.qti.memory.pasrmanager-V1-ndk",
     strip: { none: true },
     compile_multilib: "64",
     soc_specific: true,

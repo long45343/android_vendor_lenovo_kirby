@@ -26,6 +26,7 @@ PRODUCT_PACKAGES += \
     tb321fu_prebuilt_vendor_bin_hw_vendor_dolby_dms_service \
     tb321fu_prebuilt_vendor_bin_hw_vendor_dolby_media_c2_1_0_service \
     tb321fu_prebuilt_vendor_bin_hw_vendor_dolby_media_c2_1_0_service_vision \
+    tb321fu_prebuilt_vendor_bin_hw_vendor_qti_hardware_perf2_hal_service \
     tb321fu_prebuilt_vendor_bin_thermal_engine_v2 \
     tb321fu_prebuilt_vendor_lib64_c2_dolby_client_so \
     tb321fu_prebuilt_vendor_lib64_c2_dolby_hevc_dec_so \
@@ -49,8 +50,15 @@ PRODUCT_PACKAGES += \
     tb321fu_prebuilt_vendor_lib64_liblmthermallistner_so \
     tb321fu_prebuilt_vendor_lib64_libloc_base_util_so \
     tb321fu_prebuilt_vendor_lib64_liboemcrypto_so \
+    tb321fu_prebuilt_vendor_lib64_libperfconfig_so \
+    tb321fu_prebuilt_vendor_lib64_libperfgluelayer_so \
+    tb321fu_prebuilt_vendor_lib64_libperfioctl_so \
+    tb321fu_prebuilt_vendor_lib64_libq_perflog_so \
+    tb321fu_prebuilt_vendor_lib64_libqti_perfd_so \
+    tb321fu_prebuilt_vendor_lib64_libqti_qesdk_secure_so \
     tb321fu_prebuilt_vendor_lib64_libqrtrclient_so \
     tb321fu_prebuilt_vendor_lib64_libqseed3_so \
+    tb321fu_prebuilt_vendor_lib64_libqti_util_so \
     tb321fu_prebuilt_vendor_lib64_libsdm_colormgr_algo_so \
     tb321fu_prebuilt_vendor_lib64_libsdmextension_so \
     tb321fu_prebuilt_vendor_lib64_libsdsprpc_so \
@@ -58,6 +66,7 @@ PRODUCT_PACKAGES += \
     tb321fu_prebuilt_vendor_lib64_libtrustedapploader_so \
     tb321fu_prebuilt_vendor_lib64_libvmfilexfer_so \
     tb321fu_prebuilt_vendor_lib64_vendor_dolby_dms_V1_ndk_so \
+    tb321fu_prebuilt_vendor_lib64_vendor_qti_memory_pasrmanager_V1_ndk_so \
     tb321fu_prebuilt_vendor_lib64_vendor_dolby_dvs_V1_ndk_so \
     tb321fu_prebuilt_vendor_lib64_vendor_dolby_hardware_dms_2_0_so \
     tb321fu_stock_hdcp1prov \
