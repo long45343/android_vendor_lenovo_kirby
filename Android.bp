@@ -4568,6 +4568,7 @@ cc_prebuilt_binary {
     },
     prefer: true,
     relative_install_path: "hw",
+    init_rc: ["proprietary/vendor/etc/init/vendor.qti.hardware.vibrator.service.rc"],
     soc_specific: true,
 }
 
