@@ -150,6 +150,7 @@ PRODUCT_PACKAGES += \
     libCB \
     libllvm-glnext \
     libllvm-qgl \
+    libllvm-qcom \
     libminkdescriptor \
     libminksocket_vendor \
     libops \
@@ -207,6 +208,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.capabilityconfigstore@1.0-service \
     vendor.qti.hardware.lights.service \
     vendor.qti.hardware.memtrack-service \
+    vendor.qti.hardware.vibrator.impl \
     vendor.qti.hardware.vibrator.service \
     qseecomd \
     system_dlkm_modprobe \
@@ -388,3 +390,54 @@ PRODUCT_PACKAGES += \
     libspcom
 
 PRODUCT_COPY_FILES += \
+
+# F v9 dual-motor RichTap binary/configuration payload.
+PRODUCT_COPY_FILES += \
+    vendor/lenovo/kirby/proprietary/vendor/etc/aac_richtap_l.config:$(TARGET_COPY_OUT_VENDOR)/etc/aac_richtap_l.config \
+    vendor/lenovo/kirby/proprietary/vendor/etc/aac_richtap_r.config:$(TARGET_COPY_OUT_VENDOR)/etc/aac_richtap_r.config \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/100_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/100_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/101_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/101_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/102_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/102_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/103_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/103_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/104_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/104_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/105_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/105_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/106_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/106_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/107_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/107_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/108_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/108_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/109_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/109_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/110_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/110_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/111_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/111_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/112_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/112_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/113_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/113_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/114_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/114_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/115_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/115_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/116_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/116_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/117_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/117_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/118_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/118_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/119_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/119_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/144_Haptic_Left_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/144_Haptic_Left_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/144_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/144_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/145_Haptic_Left_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/145_Haptic_Left_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/145_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/145_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/146_Haptic_Left_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/146_Haptic_Left_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/146_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/146_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/147_Haptic_Left_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/147_Haptic_Left_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/147_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/147_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/148_Haptic_Left_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/148_Haptic_Left_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/148_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/148_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/149_Haptic_Left_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/149_Haptic_Left_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/149_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/149_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/150_Haptic_Left_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/150_Haptic_Left_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/150_Haptic_Right_RTP.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/150_Haptic_Right_RTP.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/aw8697_haptic.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aw8697_haptic.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/aw8697_rtp.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aw8697_rtp.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/haptic_ram.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/haptic_ram.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/haptic_rtp.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/haptic_rtp.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/haptic_rtp_auto_sin.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/haptic_rtp_auto_sin.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/haptic_rtp_dual_test.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/haptic_rtp_dual_test.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/haptic_rtp_lighthouse.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/haptic_rtp_lighthouse.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/haptic_rtp_osc_24K_5s.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/haptic_rtp_osc_24K_5s.bin \
+    vendor/lenovo/kirby/proprietary/vendor/firmware/haptic_rtp_silk.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/haptic_rtp_silk.bin
+
+# Qualcomm Android-to-genoff/RTC writeback; sign for this ROM's platform seinfo.
+PRODUCT_PACKAGES += TimeService

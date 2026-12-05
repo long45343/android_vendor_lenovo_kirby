@@ -27,7 +27,7 @@ service vendor.qti.vibrator /vendor/bin/hw/vendor.qti.hardware.vibrator.service
     group system input
 
     setenv RICHTAP_DEVICE_PATH  /dev/aw8697_haptic_r;/dev/aw8697_haptic_l
-    setenv ENV_RICHTAP_CONFIG_PATH /odm/etc/aac_richtap_r.config;/odm/etc/aac_richtap_l.config
+    setenv ENV_RICHTAP_CONFIG_PATH /vendor/etc/aac_richtap_r.config;/vendor/etc/aac_richtap_l.config
 
 on property:sys.boot_completed=1
     setprop vendor.haptic.calibrate.done 1
